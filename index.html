@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DentiUni – Dental English for University Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0891b2;
+  --teal-light: #06b6d4;
+  --teal-dark: #0e7490;
+  --mint: #d1fae5;
+  --mint2: #a7f3d0;
+  --white: #ffffff;
+  --off-white: #f0fdfa;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  --gold: #f59e0b;
+  --gold-light: #fde68a;
+  --emerald: #10b981;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --purple: #8b5cf6;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(8,145,178,0.10);
+  --shadow-lg: 0 8px 40px rgba(8,145,178,0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--off-white);
+  color: var(--gray-800);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SPLASH / ONBOARDING ── */
+#splash {
+  position: fixed; inset: 0;
+  background: linear-gradient(135deg, #0891b2 0%, #0e7490 40%, #065f7a 100%);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+  flex-direction: column;
+  gap: 0;
+}
+.splash-tooth {
+  font-size: 80px;
+  animation: bounce 1.4s ease infinite;
+  filter: drop-shadow(0 4px 20px rgba(255,255,255,0.3));
+}
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+
+.splash-title {
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+  margin-top: 12px;
+}
+.splash-sub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.78);
+  font-weight: 400;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+.profile-card {
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  padding: 36px 42px;
+  margin-top: 36px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.profile-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 22px;
+}
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  padding: 11px 14px;
+  outline: none;
+  transition: border 0.2s, background 0.2s;
+}
+.form-group input::placeholder { color: rgba(255,255,255,0.45); }
+.form-group input:focus, .form-group select:focus {
+  border-color: #7dd3fc;
+  background: rgba(255,255,255,0.22);
+}
+.form-group select option { background: #0e7490; color: #fff; }
+
+.btn-start {
+  width: 100%;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #fff, #e0f2fe);
+  color: var(--teal-dark);
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  letter-spacing: 0.3px;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.22); }
+
+/* ── MAIN APP ── */
+#app { display: none; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 260px;
+  background: var(--gray-900);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transition: transform 0.3s;
+}
+.sidebar-logo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-logo .logo-icon { font-size: 1.6rem; }
+.sidebar-logo .logo-text {
+  font-size: 1.3rem; font-weight: 800;
+  color: var(--teal-light);
+  letter-spacing: -0.5px;
+}
+.sidebar-logo .logo-sub {
+  font-size: 0.65rem;
+  color: var(--gray-400);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: -2px;
+  display: block;
+}
+
+.user-badge {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.user-badge .avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 700; color: #fff;
+  float: left; margin-right: 10px;
+}
+.user-badge .name {
+  font-size: 0.9rem; font-weight: 600; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 160px;
+}
+.user-badge .level-tag {
+  font-size: 0.7rem; color: var(--teal-light);
+  font-weight: 600; margin-top: 2px;
+}
+.clearfix::after { content: ''; display: block; clear: both; }
+
+.xp-bar-wrap { padding: 0 20px 16px; }
+.xp-label { font-size: 0.7rem; color: var(--gray-500); margin-top: 6px; margin-bottom: 4px; }
+.xp-bar { background: rgba(255,255,255,0.08); border-radius: 99px; height: 7px; overflow: hidden; }
+.xp-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--teal-light)); border-radius: 99px; transition: width 0.5s; }
+
+.nav-section { padding: 10px 12px 4px; }
+.nav-section-label {
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--gray-600); font-weight: 700; padding: 0 8px; margin-bottom: 4px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--gray-400);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+  text-decoration: none;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.nav-item.active { background: linear-gradient(90deg,rgba(8,145,178,0.25),rgba(8,145,178,0.08)); color: var(--teal-light); font-weight: 600; }
+.nav-item .icon { font-size: 1.1rem; width: 22px; text-align: center; }
+.nav-item .badge {
+  margin-left: auto;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+/* MAIN CONTENT */
+.main {
+  margin-left: 260px;
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* TOPBAR */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 14px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-title { font-size: 1.25rem; font-weight: 700; color: var(--gray-800); }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.topbar-points {
+  background: var(--gold-light);
+  color: #92400e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 99px;
+  display: flex; align-items: center; gap: 5px;
+}
+.streak-badge {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 99px;
+  display: flex; align-items: center; gap: 4px;
+}
+
+/* PAGES */
+.page { display: none; padding: 32px; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── DASHBOARD ── */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal), #0891b2cc);
+  border-radius: 20px;
+  padding: 28px 32px;
+  color: #fff;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-banner::after {
+  content: '🦷';
+  position: absolute; right: 24px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 5rem;
+  opacity: 0.18;
+}
+.welcome-banner h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
+.welcome-banner p { font-size: 0.95rem; color: rgba(255,255,255,0.82); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.stat-card .stat-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.stat-card .stat-val { font-size: 1.8rem; font-weight: 800; color: var(--teal-dark); }
+.stat-card .stat-label { font-size: 0.78rem; color: var(--gray-500); font-weight: 500; margin-top: 2px; }
+
+.section-title { font-size: 1.1rem; font-weight: 700; color: var(--gray-800); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.section-title span { background: var(--teal); color: #fff; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+
+.modules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 32px; }
+.module-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--gray-200);
+  padding: 22px;
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.module-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--teal-light); }
+.module-card .mod-icon { font-size: 2.2rem; margin-bottom: 10px; }
+.module-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.module-card p { font-size: 0.8rem; color: var(--gray-500); line-height: 1.45; }
+.module-card .mod-progress { margin-top: 14px; }
+.mod-progress-bar { background: var(--gray-200); border-radius: 99px; height: 6px; margin-top: 6px; overflow: hidden; }
+.mod-progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--teal-light)); transition: width 0.5s; }
+.mod-progress-label { font-size: 0.72rem; color: var(--gray-500); display: flex; justify-content: space-between; }
+
+.achievement-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.badge-item {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+  min-width: 90px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s;
+}
+.badge-item:hover { transform: scale(1.05); }
+.badge-item .badge-icon { font-size: 1.8rem; }
+.badge-item .badge-name { font-size: 0.68rem; color: var(--gray-500); margin-top: 4px; font-weight: 600; }
+.badge-item.locked { opacity: 0.38; filter: grayscale(1); }
+
+/* ── LESSON PAGE ── */
+.lesson-header {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  color: #fff;
+  margin-bottom: 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.lesson-header h2 { font-size: 1.3rem; font-weight: 700; }
+.lesson-header p { font-size: 0.88rem; color: rgba(255,255,255,0.8); margin-top: 4px; }
+.btn-tts {
+  background: rgba(255,255,255,0.2);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  transition: background 0.15s;
+}
+.btn-tts:hover { background: rgba(255,255,255,0.3); }
+
+.lesson-tabs {
+  display: flex; gap: 4px;
+  background: var(--gray-100);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  width: fit-content;
+}
+.tab-btn {
+  padding: 8px 20px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--gray-500);
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+}
+.tab-btn.active { background: var(--white); color: var(--teal-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+.lesson-content {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+  padding: 28px;
+  line-height: 1.7;
+  box-shadow: var(--shadow);
+}
+.vocab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+.vocab-card {
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: border-color 0.15s, transform 0.15s;
+  cursor: pointer;
+  background: var(--gray-50);
+}
+.vocab-card:hover { border-color: var(--teal-light); transform: translateY(-2px); background: #e0f7fa; }
+.vocab-card .word { font-size: 1.05rem; font-weight: 700; color: var(--teal-dark); }
+.vocab-card .phonetic { font-size: 0.78rem; color: var(--gray-500); font-style: italic; margin-top: 1px; }
+.vocab-card .translation { font-size: 0.85rem; color: var(--gray-600); margin-top: 6px; }
+.vocab-card .example { font-size: 0.78rem; color: var(--gray-400); margin-top: 4px; font-style: italic; border-top: 1px solid var(--gray-200); padding-top: 6px; }
+
+/* ── VOCAB CARD IMAGES ── */
+.vocab-card-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  font-size: 2.8rem;
+  transition: transform 0.3s;
+}
+.vocab-card:hover .vocab-card-img {
+  transform: scale(1.1) rotate(3deg);
+}
+.vocab-card .spanish-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #059669, #047857);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  margin-top: 4px;
+}
+
+
+/* ── QUIZ ── */
+.quiz-wrap { max-width: 640px; }
+.quiz-progress-row { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.quiz-progress-bar { flex: 1; background: var(--gray-200); border-radius: 99px; height: 8px; overflow: hidden; }
+.quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--teal-light)); border-radius: 99px; transition: width 0.4s; }
+.quiz-counter { font-size: 0.82rem; font-weight: 600; color: var(--gray-500); white-space: nowrap; }
+.quiz-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  border: 1.5px solid var(--gray-200);
+}
+.quiz-card .question {
+  font-size: 1.15rem; font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+.quiz-options { display: grid; gap: 10px; }
+.quiz-option {
+  border: 2px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 13px 18px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  background: var(--gray-50);
+  transition: all 0.15s;
+  text-align: left;
+  font-family: 'Outfit', sans-serif;
+}
+.quiz-option:hover { border-color: var(--teal-light); background: #e0f7fa; color: var(--teal-dark); }
+.quiz-option.correct { border-color: var(--emerald); background: #d1fae5; color: #065f46; }
+.quiz-option.wrong { border-color: var(--red); background: #fee2e2; color: #991b1b; }
+.quiz-option:disabled { cursor: default; }
+.btn-next {
+  margin-top: 20px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 32px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: transform 0.15s;
+  display: none;
+}
+.btn-next:hover { transform: translateY(-2px); }
+.feedback-msg { margin-top: 14px; font-size: 0.92rem; font-weight: 600; padding: 10px 14px; border-radius: 10px; display: none; }
+.feedback-msg.correct { background: #d1fae5; color: #065f46; }
+.feedback-msg.wrong { background: #fee2e2; color: #991b1b; }
+
+/* ── WORD SEARCH ── */
+.wordsearch-wrap { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+.ws-grid {
+  display: inline-grid;
+  gap: 1px;
+  background: var(--gray-200);
+  border: 2px solid var(--gray-300);
+  border-radius: 12px;
+  overflow: hidden;
+  user-select: none;
+}
+.ws-cell {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--white);
+  cursor: pointer;
+  transition: background 0.1s;
+  color: var(--gray-700);
+}
+.ws-cell:hover { background: #e0f7fa; color: var(--teal-dark); }
+.ws-cell.selected { background: var(--teal-light); color: #fff; }
+.ws-cell.found { background: var(--emerald); color: #fff; }
+.ws-words {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 180px;
+  box-shadow: var(--shadow);
+}
+.ws-words h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 12px; color: var(--gray-700); }
+.ws-word-item {
+  font-size: 0.85rem;
+  padding: 5px 10px;
+  border-radius: 7px;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: var(--gray-600);
+  background: var(--gray-100);
+  display: flex; align-items: center; gap: 6px;
+}
+.ws-word-item.found { background: var(--mint); color: #065f46; text-decoration: line-through; }
+
+/* ── DRAG & DROP ── */
+.drag-area {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--gray-200);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.drag-items { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; min-height: 52px; background: var(--gray-50); border-radius: 10px; padding: 10px; border: 2px dashed var(--gray-300); }
+.drag-item {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: grab;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(8,145,178,0.25);
+}
+.drag-item:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(8,145,178,0.35); }
+.drag-item.dragging { opacity: 0.5; cursor: grabbing; }
+
+.drop-zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.drop-zone {
+  background: var(--gray-50);
+  border: 2.5px dashed var(--gray-300);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 80px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.drop-zone.over { background: #e0f7fa; border-color: var(--teal-light); }
+.drop-zone.correct { background: var(--mint); border-color: var(--emerald); border-style: solid; }
+.drop-zone.wrong { background: #fee2e2; border-color: var(--red); border-style: solid; }
+.drop-zone-label { font-size: 0.75rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+
+/* ── MEMORY MATCH ── */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.mem-card {
+  aspect-ratio: 1;
+  perspective: 600px;
+  cursor: pointer;
+}
+.mem-inner {
+  width: 100%; height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+.mem-card.flipped .mem-inner { transform: rotateY(180deg); }
+.mem-card.matched .mem-inner { transform: rotateY(180deg); }
+.mem-card.matched .mem-back { background: linear-gradient(135deg, var(--emerald), #059669); }
+.mem-front, .mem-back {
+  position: absolute; inset: 0;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  backface-visibility: hidden;
+  text-align: center;
+  padding: 8px;
+}
+.mem-front {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+  color: #fff;
+  font-size: 1.6rem;
+}
+.mem-back {
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  color: var(--gray-700);
+  transform: rotateY(180deg);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+/* ── CROSSWORD ── */
+.crossword-wrap { display: flex; gap: 24px; align-items: flex-start; }
+.cw-grid-wrap { overflow: auto; }
+.cw-grid { display: inline-grid; gap: 2px; }
+.cw-cell {
+  width: 38px; height: 38px;
+  background: var(--white);
+  border: 2px solid var(--gray-300);
+  border-radius: 4px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.cw-cell.black { background: var(--gray-800); border-color: var(--gray-800); }
+.cw-cell input {
+  width: 100%; height: 100%;
+  background: transparent;
+  border: none;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  text-transform: uppercase;
+  font-family: 'Outfit', sans-serif;
+  outline: none;
+}
+.cw-cell input:focus { background: #e0f7fa; }
+.cw-cell.correct input { background: var(--mint); color: #065f46; }
+.cw-cell.wrong input { background: #fee2e2; color: #991b1b; }
+.cw-num {
+  position: absolute; top: 2px; left: 3px;
+  font-size: 0.55rem; font-weight: 700;
+  color: var(--gray-500);
+}
+.cw-clues {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 260px;
+  box-shadow: var(--shadow);
+  max-height: 440px;
+  overflow-y: auto;
+}
+.cw-clues h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: var(--teal-dark); }
+.cw-clue { font-size: 0.8rem; margin-bottom: 7px; color: var(--gray-600); line-height: 1.4; }
+.cw-clue span { font-weight: 700; color: var(--gray-800); }
+
+/* ── PRONUNCIATION ── */
+.pronun-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1.5px solid var(--gray-200);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  max-width: 520px;
+  text-align: center;
+}
+.pronun-word { font-size: 2rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 4px; }
+.pronun-phonetic { font-size: 1.1rem; color: var(--gray-500); font-style: italic; margin-bottom: 20px; }
+.btn-record {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 64px; height: 64px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 18px rgba(239,68,68,0.35);
+  margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.btn-record:hover { transform: scale(1.1); }
+.btn-record.recording { animation: pulse-red 0.8s ease infinite; }
+@keyframes pulse-red { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.5)} 50%{box-shadow:0 0 0 16px rgba(239,68,68,0)} }
+.pronun-feedback { font-size: 0.95rem; margin-top: 10px; font-weight: 600; min-height: 28px; }
+
+/* ── READING COMPREHENSION ── */
+.reading-text {
+  background: var(--white);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  font-family: 'Lora', serif;
+  font-size: 0.97rem;
+  line-height: 1.8;
+  color: var(--gray-700);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.reading-text h3 { font-size: 1.1rem; font-weight: 600; color: var(--gray-800); margin-bottom: 12px; font-family: 'Outfit', sans-serif; }
+
+/* ── CLINICAL CASE ── */
+.case-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1.5px solid var(--gray-200);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.case-header {
+  background: linear-gradient(135deg, #1e293b, #334155);
+  color: #fff;
+  padding: 20px 24px;
+}
+.case-header .case-id { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gray-400); margin-bottom: 4px; }
+.case-header h3 { font-size: 1.15rem; font-weight: 700; }
+.case-body { padding: 24px; }
+.case-section { margin-bottom: 18px; }
+.case-section-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--teal); margin-bottom: 6px; }
+.case-section p { font-size: 0.92rem; color: var(--gray-600); line-height: 1.6; }
+.case-question { background: var(--gray-50); border-radius: 12px; padding: 16px 18px; margin-top: 18px; }
+.case-question p { font-size: 0.95rem; font-weight: 600; color: var(--gray-800); margin-bottom: 14px; }
+
+/* ── PROGRESS ── */
+.progress-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.progress-module-card {
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.progress-module-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.progress-bar-row { margin-bottom: 10px; }
+.progress-bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--gray-500); margin-bottom: 4px; }
+.pbar { background: var(--gray-200); border-radius: 99px; height: 8px; overflow: hidden; }
+.pbar-fill { height: 100%; border-radius: 99px; }
+
+/* ── CERTIFICATE ── */
+.cert-preview {
+  background: linear-gradient(135deg, #fffdf0, #fff8e1);
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+  padding: 48px;
+  text-align: center;
+  max-width: 620px;
+  box-shadow: 0 8px 40px rgba(245,158,11,0.2);
+  position: relative;
+  overflow: hidden;
+}
+.cert-preview::before, .cert-preview::after {
+  content: '🦷';
+  position: absolute;
+  font-size: 5rem;
+  opacity: 0.07;
+}
+.cert-preview::before { top: -20px; left: -20px; }
+.cert-preview::after { bottom: -20px; right: -20px; }
+.cert-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+.cert-main { font-family: 'Lora', serif; font-size: 1.9rem; font-weight: 600; color: var(--gray-800); margin-bottom: 4px; line-height: 1.2; }
+.cert-sub { font-size: 0.95rem; color: var(--gray-500); margin-bottom: 20px; }
+.cert-name { font-size: 2rem; font-weight: 800; color: var(--teal-dark); border-bottom: 2px solid var(--teal-light); display: inline-block; padding-bottom: 4px; margin: 10px 0 16px; }
+.cert-detail { font-size: 0.88rem; color: var(--gray-500); line-height: 1.6; }
+.cert-seal { font-size: 3rem; margin: 16px 0 8px; }
+
+/* BTN styles */
+.btn {
+  border: none; border-radius: 10px;
+  padding: 10px 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-primary { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); color: #fff; box-shadow: 0 3px 12px rgba(8,145,178,0.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(8,145,178,0.4); }
+.btn-secondary { background: var(--gray-100); color: var(--gray-700); border: 1.5px solid var(--gray-200); }
+.btn-secondary:hover { background: var(--gray-200); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #d97706); color: #fff; box-shadow: 0 3px 12px rgba(245,158,11,0.3); }
+.btn-gold:hover { transform: translateY(-2px); }
+
+/* ── NOTIFICATION TOAST ── */
+.toast {
+  position: fixed;
+  top: 80px; right: 24px;
+  background: var(--gray-900);
+  color: #fff;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  transform: translateX(120%);
+  transition: transform 0.3s;
+  display: flex; align-items: center; gap: 8px;
+  max-width: 320px;
+}
+.toast.show { transform: translateX(0); }
+.toast.success { border-left: 4px solid var(--emerald); }
+.toast.info { border-left: 4px solid var(--teal-light); }
+.toast.gold { border-left: 4px solid var(--gold); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .modules-grid { grid-template-columns: repeat(2, 1fr); }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .drop-zones { grid-template-columns: 1fr; }
+  .progress-grid { grid-template-columns: 1fr; }
+  .memory-grid { grid-template-columns: repeat(3, 1fr); }
+  .wordsearch-wrap { flex-direction: column; }
+  .crossword-wrap { flex-direction: column; }
+  .page { padding: 16px; }
+}
+
+.hamburger {
+  display: none;
+  background: none; border: none;
+  font-size: 1.5rem; cursor: pointer;
+  color: var(--gray-700);
+  padding: 4px 8px;
+}
+@media (max-width: 900px) { .hamburger { display: block; } }
+
+/* FULLSCREEN BUTTON */
+.btn-fullscreen {
+  background: var(--gray-100);
+  border: 1.5px solid var(--gray-200);
+  color: var(--gray-600);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 5px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+}
+.btn-fullscreen:hover { background: var(--gray-200); color: var(--teal-dark); }
+:fullscreen .btn-fullscreen, :-webkit-full-screen .btn-fullscreen { background: var(--teal); color: #fff; border-color: var(--teal-dark); }
+
+.matching-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.match-item {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--gray-200);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: center;
+  background: var(--gray-50);
+  transition: all 0.15s;
+}
+.match-item:hover { border-color: var(--teal-light); background: #e0f7fa; }
+.match-item.selected { border-color: var(--teal); background: #e0f7fa; color: var(--teal-dark); font-weight: 700; }
+.match-item.matched { border-color: var(--emerald); background: var(--mint); color: #065f46; cursor: default; }
+.match-item.wrong { border-color: var(--red); background: #fee2e2; }
+
+.sequencing-list { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+.seq-item {
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: grab;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: box-shadow 0.15s, border-color 0.15s;
+  box-shadow: var(--shadow);
+}
+.seq-item:hover { border-color: var(--teal-light); }
+.seq-item.dragging { opacity: 0.5; }
+.seq-num {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* TOOTH DIAGRAM */
+.tooth-diagram {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  background: var(--gray-100);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.tooth-svg {
+  width: 100%; aspect-ratio: 0.6;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.tooth-svg:hover { transform: scale(1.15); }
+.tooth-svg.selected path { fill: var(--teal-light) !important; }
+
+</style>
+</head>
+<body>
+
+<!-- SPLASH / ONBOARDING -->
+<div id="splash">
+  <div class="splash-tooth">🦷</div>
+  <div class="splash-title">DentiUni</div>
+  <div class="splash-sub">Inglés Dental para Estudiantes Universitarios</div>
+
+  <!-- MODE SELECTOR -->
+  <div id="splash-mode-select" class="profile-card" style="text-align:center;">
+    <h2 style="margin-bottom:20px;">¿Cómo deseas ingresar?</h2>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-start" style="width:180px;padding:18px 10px;font-size:1rem;" onclick="showStudentForm()">
+        🎓 Estudiante<br><span style="font-size:0.75rem;font-weight:400;opacity:0.8">Student Login</span>
+      </button>
+      <button class="btn-start" style="width:180px;padding:18px 10px;font-size:1rem;background:linear-gradient(135deg,#1e293b,#334155);color:#fff;" onclick="showProfForm()">
+        👨‍🏫 Profesor<br><span style="font-size:0.75rem;font-weight:400;opacity:0.8">Professor Login</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STUDENT FORM -->
+  <div id="splash-student-form" class="profile-card" style="display:none;">
+    <h2>✨ Crea tu Perfil / Create Your Profile</h2>
+    <div class="form-group">
+      <label>Nombre / First Name</label>
+      <input type="text" id="inp-first" placeholder="ej. María" />
+    </div>
+    <div class="form-group">
+      <label>Apellido(s) / Last Name</label>
+      <input type="text" id="inp-last" placeholder="ej. González Rodríguez" />
+    </div>
+    <button class="btn-start" onclick="startApp()">🚀 Comenzar / Start Learning</button>
+    <button onclick="showModeSelect()" style="margin-top:10px;width:100%;background:transparent;border:1.5px solid rgba(255,255,255,0.4);color:#fff;border-radius:10px;padding:9px;font-size:0.85rem;font-family:Outfit,sans-serif;cursor:pointer;">← Volver / Back</button>
+  </div>
+
+  <!-- PROFESSOR FORM -->
+  <div id="splash-prof-form" class="profile-card" style="display:none;">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-size:2.5rem;">👨‍🏫</div>
+      <h2 style="margin-bottom:4px;">Acceso Profesor</h2>
+      <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);">Ingresa la contraseña de acceso</p>
+    </div>
+    <div class="form-group">
+      <label>Contraseña / Password</label>
+      <input type="password" id="inp-prof-pass" placeholder="••••••••••" onkeydown="if(event.key==='Enter')loginProf()" />
+    </div>
+    <div id="splash-prof-error" style="color:#fca5a5;font-size:0.82rem;font-weight:600;margin-bottom:8px;display:none;">❌ Contraseña incorrecta</div>
+    <button class="btn-start" onclick="loginProf()">🔓 Entrar como Profesor</button>
+    <button onclick="showModeSelect()" style="margin-top:10px;width:100%;background:transparent;border:1.5px solid rgba(255,255,255,0.4);color:#fff;border-radius:10px;padding:9px;font-size:0.85rem;font-family:Outfit,sans-serif;cursor:pointer;">← Volver / Back</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🎉 Message</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🦷</span>
+      <div>
+        <div class="logo-text">DentiUni</div>
+        <span class="logo-sub">Dental English</span>
+      </div>
+    </div>
+    <div class="user-badge clearfix">
+      <div class="avatar" id="user-avatar">M</div>
+      <div class="name" id="user-name-sidebar">Student</div>
+      <div class="level-tag" id="user-level-tag">🌱 Level 1 – Beginner</div>
+    </div>
+    <div class="xp-bar-wrap">
+      <div class="xp-label">XP: <span id="xp-label">0</span> / <span id="xp-next">200</span></div>
+      <div class="xp-bar"><div class="xp-fill" id="xp-bar-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item active" onclick="navigate('dashboard')"><span class="icon">🏠</span> Inicio</div>
+      <div class="nav-item" onclick="navigate('lessons')"><span class="icon">📚</span> Lecciones <span class="badge">9</span></div>
+      <div class="nav-item" onclick="navigate('vocab')"><span class="icon">🔤</span> Vocabulario</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Activities</div>
+      <div class="nav-item" onclick="navigate('quiz')"><span class="icon">❓</span> Quizzes</div>
+      <div class="nav-item" onclick="navigate('dragdrop')"><span class="icon">🖱️</span> Drag & Drop</div>
+      <div class="nav-item" onclick="navigate('wordsearch')"><span class="icon">🔍</span> Word Search</div>
+      <div class="nav-item" onclick="navigate('memory')"><span class="icon">🃏</span> Memory Match</div>
+      <div class="nav-item" onclick="navigate('crossword')"><span class="icon">✏️</span> Crossword</div>
+      <div class="nav-item" onclick="navigate('sequence')"><span class="icon">🔢</span> Sequencing</div>
+      <div class="nav-item" onclick="navigate('matching')"><span class="icon">🔗</span> Matching</div>
+      <div class="nav-item" onclick="navigate('reading')"><span class="icon">📖</span> Reading</div>
+      <div class="nav-item" onclick="navigate('pronunciation')"><span class="icon">🎙️</span> Pronunciation</div>
+      <div class="nav-item" onclick="navigate('clinical')"><span class="icon">🏥</span> Clinical Cases</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">My Progress</div>
+      <div class="nav-item" onclick="navigate('progress')"><span class="icon">📊</span> Mi Progreso</div>
+      <div class="nav-item" onclick="navigate('certificate')"><span class="icon">🎓</span> Certificado</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Administración</div>
+      <div class="nav-item" onclick="openProfesorLogin()"><span class="icon">👨‍🏫</span> Panel Profesor</div>
+    </div>
+    <div style="padding:12px 20px;margin-top:auto;border-top:1px solid rgba(255,255,255,0.06);font-size:0.68rem;color:#475569;line-height:1.5;text-align:center;">Elaborado por<br><strong style="color:#94a3b8;">Dr. Victor De León Báez</strong></div>
+</nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="page-title">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="streak-badge">🔥 <span id="streak-count">1</span> day streak</div>
+        <div class="topbar-points">⭐ <span id="points-count">0</span> pts</div>
+        <button class="btn-fullscreen" id="btn-fullscreen" onclick="toggleFullscreen()" title="Pantalla completa / Fullscreen">⛶ <span id="fs-label">Full</span></button>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="welcome-banner">
+        <h1 id="welcome-text">Welcome back! 👋</h1>
+        <p>Continue your dental English journey. You're making great progress!</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-val" id="stat-lessons">0</div><div class="stat-label">Lessons Completed</div></div>
+        <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-val" id="stat-points">0</div><div class="stat-label">Total Points</div></div>
+        <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-val" id="stat-accuracy">0%</div><div class="stat-label">Quiz Accuracy</div></div>
+        <div class="stat-card"><div class="stat-icon">🏅</div><div class="stat-val" id="stat-badges">0</div><div class="stat-label">Badges Earned</div></div>
+      </div>
+      <div class="section-title"><span>📋</span> Learning Modules</div>
+      <div class="modules-grid" id="modules-grid"></div>
+      <div class="section-title"><span>🏅</span> Achievements</div>
+      <div class="achievement-row" id="badges-row"></div>
+    </div>
+
+    <!-- ── LESSONS ── -->
+    <div class="page" id="page-lessons">
+      <div class="lesson-header">
+        <div>
+          <h2 id="lesson-title">Dental Anatomy</h2>
+          <p id="lesson-subtitle">Lesson 1 of 9 • Beginner</p>
+        </div>
+        <button class="btn-tts" onclick="speakLesson()">🔊 Listen</button>
+      </div>
+      <div class="lesson-tabs">
+        <button class="tab-btn active" onclick="lessonTab('vocabulary',this)">Vocabulary</button>
+        <button class="tab-btn" onclick="lessonTab('content',this)">Content</button>
+        <button class="tab-btn" onclick="lessonTab('diagram',this)">Diagram</button>
+      </div>
+      <div id="lesson-vocabulary" class="lesson-tab-content">
+        <div class="lesson-content">
+          <p style="font-size:0.9rem;color:var(--gray-500);margin-bottom:18px;">Click on any card to listen to the word pronunciation.</p>
+          <div class="vocab-grid" id="vocab-grid"></div>
+        </div>
+      </div>
+      <div id="lesson-content" class="lesson-tab-content" style="display:none">
+        <div class="lesson-content" id="lesson-body-text"></div>
+      </div>
+      <div id="lesson-diagram" class="lesson-tab-content" style="display:none">
+        <div class="lesson-content">
+          <p style="font-weight:700;margin-bottom:14px;">🦷 Human Dental Arch — Click a tooth to learn its name</p>
+          <div class="tooth-diagram" id="tooth-diagram-grid"></div>
+          <div id="tooth-info" style="background:var(--gray-50);border-radius:12px;padding:14px;margin-top:10px;font-size:0.9rem;color:var(--gray-600)">
+            👆 Click any tooth to see information about it.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-secondary" onclick="prevLesson()">← Previous</button>
+        <button class="btn btn-primary" onclick="nextLesson()">Next Lesson →</button>
+        <button class="btn btn-gold" onclick="completeLesson()">✅ Mark Complete (+30 XP)</button>
+      </div>
+    </div>
+
+    <!-- ── VOCABULARY ── -->
+    <div class="page" id="page-vocab">
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap" id="vocab-cat-btns">
+        <button class="btn btn-primary" onclick="filterVocab('all')">All / Todo</button>
+        <button class="btn btn-secondary" onclick="filterVocab('anatomy')">Anatomy / Anatomía</button>
+        <button class="btn btn-secondary" onclick="filterVocab('procedure')">Procedures / Procedimientos</button>
+        <button class="btn btn-secondary" onclick="filterVocab('pathology')">Pathology / Patología</button>
+        <button class="btn btn-secondary" onclick="filterVocab('instruments')">Instruments / Instrumentos</button>
+      </div>
+      <div class="vocab-grid" id="full-vocab-grid"></div>
+    </div>
+
+    <!-- ── QUIZ ── -->
+    <div class="page" id="page-quiz">
+      <div class="quiz-wrap">
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap" id="quiz-type-selector">
+          <button class="btn btn-primary" onclick="startQuiz('multiple')">📝 Multiple Choice</button>
+          <button class="btn btn-secondary" onclick="startQuiz('tf')">✅ True / False</button>
+          <button class="btn btn-secondary" onclick="startQuiz('fill')">✏️ Fill in the Blank</button>
+        </div>
+        <div id="quiz-area" style="display:none">
+          <div class="quiz-progress-row">
+            <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-prog"></div></div>
+            <div class="quiz-counter" id="quiz-counter">1/10</div>
+          </div>
+          <div class="quiz-card">
+            <div class="question" id="quiz-question">Question text</div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="feedback-msg" id="quiz-feedback"></div>
+            <button class="btn-next" id="btn-quiz-next" onclick="nextQuestion()">Next →</button>
+          </div>
+        </div>
+        <div id="quiz-result" style="display:none;text-align:center">
+          <div style="font-size:4rem;margin-bottom:12px" id="result-emoji">🎉</div>
+          <div style="font-size:1.6rem;font-weight:800;margin-bottom:6px" id="result-score">8/10</div>
+          <div style="color:var(--gray-500);margin-bottom:20px" id="result-msg">Great job!</div>
+          <button class="btn btn-primary" onclick="startQuiz('multiple')">Try Again</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DRAG & DROP ── -->
+    <div class="page" id="page-dragdrop">
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="initDragDrop('anatomy')">🦷 Anatomy</button>
+        <button class="btn btn-secondary" onclick="initDragDrop('instruments')">🔧 Instruments</button>
+        <button class="btn btn-secondary" onclick="initDragDrop('procedures')">⚙️ Procedures</button>
+      </div>
+      <div class="drag-area">
+        <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:12px">Drag each term to its correct category:</p>
+        <div class="drag-items" id="drag-items-pool"></div>
+        <div class="drop-zones" id="drop-zones-grid"></div>
+        <div style="margin-top:16px;display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="checkDragDrop()">Check Answers</button>
+          <button class="btn btn-secondary" onclick="initDragDrop('anatomy')">Reset</button>
+        </div>
+        <div id="drag-feedback" style="margin-top:12px;font-size:0.9rem;font-weight:600"></div>
+      </div>
+    </div>
+
+    <!-- ── WORD SEARCH ── -->
+    <div class="page" id="page-wordsearch">
+      <div class="wordsearch-wrap">
+        <div>
+          <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:10px">Find all the dental terms hidden in the grid. Click letters to select a word:</p>
+          <div class="ws-grid" id="ws-grid"></div>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button class="btn btn-primary" onclick="checkWordSearch()">Check</button>
+            <button class="btn btn-secondary" onclick="initWordSearch()">New Puzzle</button>
+          </div>
+        </div>
+        <div class="ws-words">
+          <h3>🔍 Find These Words</h3>
+          <div id="ws-word-list"></div>
+          <div id="ws-score" style="margin-top:14px;font-weight:700;font-size:0.9rem;color:var(--teal-dark)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEMORY MATCH ── -->
+    <div class="page" id="page-memory">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap">
+        <div style="font-size:0.95rem;font-weight:600;color:var(--gray-600)">Moves: <span id="mem-moves">0</span></div>
+        <div style="font-size:0.95rem;font-weight:600;color:var(--gray-600)">Pairs: <span id="mem-pairs">0</span>/8</div>
+        <button class="btn btn-primary" onclick="initMemory()">New Game</button>
+      </div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <div id="mem-result" style="display:none;margin-top:20px;text-align:center">
+        <div style="font-size:2rem;font-weight:800;color:var(--teal-dark)">🎉 Excellent!</div>
+        <p style="color:var(--gray-500)">All pairs matched! +50 XP</p>
+      </div>
+    </div>
+
+    <!-- ── CROSSWORD ── -->
+    <div class="page" id="page-crossword">
+      <div class="crossword-wrap">
+        <div>
+          <div class="cw-grid-wrap">
+            <div class="cw-grid" id="cw-grid"></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button class="btn btn-primary" onclick="checkCrossword()">Check</button>
+            <button class="btn btn-secondary" onclick="revealCrossword()">Reveal All</button>
+          </div>
+          <div id="cw-feedback" style="margin-top:10px;font-size:0.9rem;font-weight:600"></div>
+        </div>
+        <div class="cw-clues" id="cw-clues"></div>
+      </div>
+    </div>
+
+    <!-- ── SEQUENCING ── -->
+    <div class="page" id="page-sequence">
+      <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="initSequence('endo')">🦷 Endodontic Treatment</button>
+        <button class="btn btn-secondary" onclick="initSequence('extraction')">✂️ Tooth Extraction</button>
+        <button class="btn btn-secondary" onclick="initSequence('restorative')">🔨 Restorative Procedure</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:14px">Drag the steps into the correct order:</p>
+      <div class="sequencing-list" id="sequence-list"></div>
+      <div style="margin-top:16px;display:flex;gap:10px">
+        <button class="btn btn-primary" onclick="checkSequence()">Check Order</button>
+      </div>
+      <div id="seq-feedback" style="margin-top:12px;font-size:0.9rem;font-weight:600"></div>
+    </div>
+
+    <!-- ── MATCHING ── -->
+    <div class="page" id="page-matching">
+      <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:16px">Match each dental term with its correct definition. Click one from each column:</p>
+      <div class="matching-pairs" id="matching-pairs-grid"></div>
+      <div style="margin-top:16px">
+        <button class="btn btn-primary" onclick="resetMatching()">New Pairs</button>
+      </div>
+      <div id="matching-feedback" style="margin-top:12px;font-size:0.9rem;font-weight:600"></div>
+    </div>
+
+    <!-- ── READING ── -->
+    <div class="page" id="page-reading">
+      <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="loadReading(0)">Periodontics</button>
+        <button class="btn btn-secondary" onclick="loadReading(1)">Endodontics</button>
+        <button class="btn btn-secondary" onclick="loadReading(2)">Oral Pathology</button>
+      </div>
+      <div id="reading-area"></div>
+    </div>
+
+    <!-- ── PRONUNCIATION ── -->
+    <div class="page" id="page-pronunciation">
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap" id="pronun-nav">
+        <button class="btn btn-primary" onclick="loadPronun(0)">← Prev</button>
+        <button class="btn btn-secondary" onclick="loadPronun(1)">Next →</button>
+        <button class="btn btn-secondary" onclick="randomPronun()">🎲 Random</button>
+      </div>
+      <div class="pronun-card">
+        <div class="pronun-word" id="pronun-word">periodontitis</div>
+        <div class="pronun-phonetic" id="pronun-phonetic">/ˌpɛr.i.oʊ.dɒnˈtaɪ.tɪs/</div>
+        <p style="font-size:0.88rem;color:var(--gray-600);margin-bottom:4px;font-weight:600" id="pronun-def">Inflammation of the periodontium</p>
+        <p style="font-size:0.82rem;color:var(--teal-dark);margin-bottom:16px;font-style:italic;" id="pronun-def-es">🇩🇴 Enfermedad inflamatoria del periodonto</p>
+        <button class="btn-tts" style="margin:0 auto 14px;display:flex" onclick="speakPronun()">🔊 Listen to Pronunciation</button>
+        <button class="btn-record" id="btn-record" onclick="toggleRecord()">🎙️</button>
+        <div style="font-size:0.75rem;color:var(--gray-400);margin-bottom:6px">Press to record your pronunciation</div>
+        <div class="pronun-feedback" id="pronun-feedback"></div>
+        <div style="margin-top:16px;font-size:0.8rem;color:var(--gray-500);font-weight:600">
+          Word <span id="pronun-idx">1</span> of <span id="pronun-total">20</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CLINICAL CASES ── -->
+    <div class="page" id="page-clinical">
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="loadCase(0)">Case 1</button>
+        <button class="btn btn-secondary" onclick="loadCase(1)">Case 2</button>
+        <button class="btn btn-secondary" onclick="loadCase(2)">Case 3</button>
+        <button class="btn btn-secondary" onclick="loadCase(3)">Case 4</button>
+      </div>
+      <div id="clinical-case-area"></div>
+    </div>
+
+    <!-- ── PROGRESS ── -->
+    <div class="page" id="page-progress">
+      <div class="progress-grid" id="progress-grid"></div>
+    </div>
+
+    <!-- ── CERTIFICATE ── -->
+    <div class="page" id="page-certificate">
+      <div id="cert-locked-msg" style="background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid #f59e0b;border-radius:16px;padding:24px 28px;margin-bottom:20px;display:none;">
+        <div style="font-size:1.3rem;font-weight:800;color:#92400e;margin-bottom:6px;">🔒 Certificado Bloqueado</div>
+        <div style="font-size:0.92rem;color:#78350f;line-height:1.6;">Debes completar al menos el <strong>40% de los ejercicios prácticos</strong> para desbloquear tu certificado.<br>
+        <span style="font-size:0.85rem;color:#92400e;">Ejercicios completados: <strong id="cert-progress-txt">0%</strong> / 40% requerido</span></div>
+        <div style="background:#e2e8f0;border-radius:99px;height:10px;margin-top:10px;overflow:hidden;"><div id="cert-lock-bar" style="height:100%;background:linear-gradient(90deg,#f59e0b,#d97706);border-radius:99px;width:0%;transition:width 0.5s;"></div></div>
+      </div>
+      <div id="cert-content-wrap">
+        <div class="cert-preview" id="cert-preview">
+          <div class="cert-title">Certificate of Completion · Certificado de Finalización</div>
+          <div class="cert-main">DentiUni — Dental English Program</div>
+          <div class="cert-sub">This certifies that / Esto certifica que</div>
+          <div class="cert-name" id="cert-name">Student Name</div>
+          <div class="cert-detail" id="cert-detail">has successfully completed the Dental English for University Students program, demonstrating proficiency in dental terminology, clinical vocabulary, and professional communication skills in English.</div>
+          <div class="cert-seal">🦷🏅</div>
+          <div style="font-size:0.82rem;color:#64748b;margin-top:10px;font-weight:600;">Elaborado por el Dr. Victor De León Báez</div>
+          <div style="font-size:0.78rem;color:var(--gray-400);margin-top:4px" id="cert-date">Date: —</div>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="downloadCert()">📄 Descargar Certificado / Download</button>
+          <button class="btn btn-secondary" onclick="printCert()">🖨️ Imprimir / Print</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+<!-- PROFESOR LOGIN MODAL -->
+<div id="modal-profesor" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9998;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:20px;padding:36px 40px;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.25);">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:2.5rem;">👨‍🏫</div>
+      <h2 style="font-size:1.3rem;font-weight:800;color:#0e7490;margin-top:8px;">Panel del Profesor</h2>
+      <p style="font-size:0.85rem;color:#64748b;">Ingrese la contraseña de acceso</p>
+    </div>
+    <input type="password" id="prof-pass-input" placeholder="Contraseña..." style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:1rem;font-family:Outfit,sans-serif;outline:none;margin-bottom:14px;" onkeydown="if(event.key==='Enter')checkProfPass()"/>
+    <div id="prof-pass-error" style="color:#ef4444;font-size:0.85rem;font-weight:600;margin-bottom:10px;display:none;">❌ Contraseña incorrecta</div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="checkProfPass()" style="flex:1;background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;border:none;border-radius:10px;padding:12px;font-size:1rem;font-weight:700;cursor:pointer;font-family:Outfit,sans-serif;">Entrar</button>
+      <button onclick="closeProfModal()" style="flex:1;background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;border-radius:10px;padding:12px;font-size:1rem;font-weight:600;cursor:pointer;font-family:Outfit,sans-serif;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFESOR PANEL PAGE (hidden, shown as overlay) -->
+<div id="panel-profesor" style="display:none;position:fixed;inset:0;background:#f0fdfa;z-index:9997;overflow-y:auto;">
+  <div style="max-width:960px;margin:0 auto;padding:32px 24px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-size:1.8rem;font-weight:900;color:#0e7490;">👨‍🏫 Panel del Profesor</div>
+        <div style="font-size:0.85rem;color:#64748b;margin-top:2px;">Dr. Victor De León Báez — DentiUni</div>
+      </div>
+      <button onclick="closeProfPanel()" style="background:#ef4444;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:Outfit,sans-serif;">✕ Cerrar Panel</button>
+    </div>
+
+    <!-- Stats summary -->
+    <div id="prof-stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px;"></div>
+
+    <!-- Student table -->
+    <div style="background:#fff;border-radius:16px;border:1.5px solid #e2e8f0;box-shadow:0 4px 24px rgba(8,145,178,0.08);overflow:hidden;">
+      <div style="padding:20px 24px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div style="font-size:1.05rem;font-weight:700;color:#1e293b;">📋 Registro de Estudiantes</div>
+        <button onclick="clearProfData()" style="background:#fee2e2;color:#991b1b;border:none;border-radius:8px;padding:7px 16px;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:Outfit,sans-serif;">🗑️ Limpiar Datos</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;" id="prof-table">
+          <thead>
+            <tr style="background:#f8fafc;">
+              <th style="padding:12px 16px;text-align:left;font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Estudiante</th>
+              <th style="padding:12px 16px;text-align:left;font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Tiempo</th>
+              <th style="padding:12px 16px;text-align:left;font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Lecciones</th>
+              <th style="padding:12px 16px;text-align:left;font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Ejercicios</th>
+              <th style="padding:12px 16px;text-align:left;font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Quiz</th>
+              <th style="padding:12px 16px;text-align:left;font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Puntos</th>
+              <th style="padding:12px 16px;text-align:left;font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Progreso</th>
+              <th style="padding:12px 16px;text-align:left;font-size:0.78rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.6px;">Certificado</th>
+            </tr>
+          </thead>
+          <tbody id="prof-tbody"></tbody>
+        </table>
+        <div id="prof-empty" style="text-align:center;padding:48px;color:#94a3b8;font-size:0.95rem;display:none;">
+          <div style="font-size:3rem;margin-bottom:12px;">📭</div>
+          <div>Aún no hay estudiantes registrados.<br>Los datos aparecerán cuando los estudiantes usen la plataforma.</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px;font-size:0.75rem;color:#94a3b8;text-align:center;">Elaborado por el <strong>Dr. Victor De León Báez</strong> · DentiUni © 2024</div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ── STATE ──
+const PROF_PASSWORD = 'profesordeleon2324';
+let isProfMode = false;
+
+const state = {
+  user: { first:'', last:'', uni:'', year:'', avatar:'' },
+  points: 0,
+  xp: 0,
+  level: 1,
+  streak: 1,
+  badges: [],
+  completedLessons: new Set(),
+  quizCorrect: 0,
+  quizTotal: 0,
+  currentLesson: 0,
+  moduleProgress: {},
+  startTime: Date.now(),
+  practicalDone: {}
+};
+
+// ── DATA ──
+const VOCAB = [
+  { word:'Crown', phonetic:'/kraʊn/', translation:'Corona dental', example:'The crown covers the visible part of the tooth.', cat:'anatomy' },
+  { word:'Root', phonetic:'/ruːt/', translation:'Raíz', example:'Each root anchors the tooth in the alveolar bone.', cat:'anatomy' },
+  { word:'Enamel', phonetic:'/ɪˈnæməl/', translation:'Esmalte', example:'Enamel is the hardest substance in the human body.', cat:'anatomy' },
+  { word:'Dentin', phonetic:'/ˈdɛntɪn/', translation:'Dentina', example:'Dentin forms the bulk of the tooth structure.', cat:'anatomy' },
+  { word:'Pulp', phonetic:'/pʌlp/', translation:'Pulpa dental', example:'The pulp contains nerves and blood vessels.', cat:'anatomy' },
+  { word:'Cementum', phonetic:'/sɪˈmɛntəm/', translation:'Cemento', example:'Cementum covers the root surface.', cat:'anatomy' },
+  { word:'Periodontium', phonetic:'/ˌpɛr.i.oʊˈdɒn.ti.əm/', translation:'Periodonto', example:'The periodontium supports the tooth in its socket.', cat:'anatomy' },
+  { word:'Alveolar bone', phonetic:'/ælˈviːələr boʊn/', translation:'Hueso alveolar', example:'Alveolar bone surrounds the roots of the teeth.', cat:'anatomy' },
+  { word:'Gingiva', phonetic:'/ˈdʒɪn.dʒɪ.və/', translation:'Encía', example:'Healthy gingiva is firm and pink.', cat:'anatomy' },
+  { word:'Furcation', phonetic:'/fɜːrˈkeɪʃən/', translation:'Furca', example:'Furcation involvement indicates advanced periodontitis.', cat:'anatomy' },
+  { word:'Excavator', phonetic:'/ˈɛksəˌkeɪtər/', translation:'Excavador', example:'An excavator removes soft carious tissue.', cat:'instruments' },
+  { word:'Mirror', phonetic:'/ˈmɪrər/', translation:'Espejo bucal', example:'The mirror helps visualize posterior teeth.', cat:'instruments' },
+  { word:'Probe', phonetic:'/proʊb/', translation:'Sonda periodontal', example:'The probe measures pocket depth in millimeters.', cat:'instruments' },
+  { word:'Explorer', phonetic:'/ɪkˈsplɔːrər/', translation:'Explorador', example:'The explorer detects carious lesions.', cat:'instruments' },
+  { word:'Curette', phonetic:'/kjʊˈrɛt/', translation:'Cureta', example:'Curettes are used for root planing procedures.', cat:'instruments' },
+  { word:'Forceps', phonetic:'/ˈfɔːrsɛps/', translation:'Fórceps', example:'Extraction forceps grip the tooth crown.', cat:'instruments' },
+  { word:'Composite resin', phonetic:'/kəmˈpɒzɪt ˈrɛzɪn/', translation:'Resina compuesta', example:'Composite resin restores anterior teeth aesthetically.', cat:'procedure' },
+  { word:'Root canal', phonetic:'/ruːt kəˈnæl/', translation:'Tratamiento de conducto', example:'Root canal treatment saves an infected tooth.', cat:'procedure' },
+  { word:'Scaling', phonetic:'/ˈskeɪlɪŋ/', translation:'Raspado', example:'Scaling removes supragingival and subgingival calculus.', cat:'procedure' },
+  { word:'Extraction', phonetic:'/ɪkˈstrækʃən/', translation:'Extracción', example:'Extraction is indicated for non-restorable teeth.', cat:'procedure' },
+  { word:'Caries', phonetic:'/ˈkɛər.iːz/', translation:'Caries', example:'Dental caries is caused by acid-producing bacteria.', cat:'pathology' },
+  { word:'Periodontitis', phonetic:'/ˌpɛr.i.oʊ.dɒnˈtaɪ.tɪs/', translation:'Periodontitis', example:'Periodontitis destroys the supporting bone.', cat:'pathology' },
+  { word:'Pulpitis', phonetic:'/pʌlˈpaɪtɪs/', translation:'Pulpitis', example:'Irreversible pulpitis requires endodontic treatment.', cat:'pathology' },
+  { word:'Abscess', phonetic:'/ˈæbsɛs/', translation:'Absceso', example:'A periapical abscess may cause facial swelling.', cat:'pathology' },
+  { word:'Gingivitis', phonetic:'/ˌdʒɪn.dʒɪˈvaɪ.tɪs/', translation:'Gingivitis', example:'Gingivitis is reversible with improved oral hygiene.', cat:'pathology' },
+];
+
+const LESSONS = [
+  {
+    title: 'Dental Anatomy',
+    subtitle: 'Lesson 1 • Foundation',
+    vocab: VOCAB.filter(v=>v.cat==='anatomy'),
+    text: `<h3>📚 Dental Anatomy in English</h3>
+    <p>The human tooth is composed of two main portions: the <strong>crown</strong> (the visible part above the gumline) and the <strong>root</strong> (the portion embedded in the alveolar bone).</p>
+    <br>
+    <p>The <strong>enamel</strong> is the outermost layer of the crown and is the hardest substance produced by the human body. Beneath it lies the <strong>dentin</strong>, a calcified tissue that forms the bulk of the tooth structure. At the center lies the <strong>pulp</strong>, a soft connective tissue containing nerves, blood vessels, and lymphatics.</p>
+    <br>
+    <p>The root is covered by <strong>cementum</strong>, which connects to the alveolar bone via the <strong>periodontal ligament (PDL)</strong> — a fibrous structure that allows slight physiological tooth movement and absorbs occlusal forces.</p>`,
+    module: 'anatomy'
+  },
+  {
+    title: 'Dental Instruments',
+    subtitle: 'Lesson 2 • Clinical Tools',
+    vocab: VOCAB.filter(v=>v.cat==='instruments'),
+    text: `<h3>🔧 Dental Instruments in English</h3>
+    <p>In a clinical dental setting, professionals use a standardized set of basic examination instruments. The <strong>mouth mirror</strong> provides indirect vision and retracts soft tissues. The <strong>explorer</strong> (or probe) is used to detect carious lesions and assess tooth texture.</p>
+    <br>
+    <p>The <strong>periodontal probe</strong> measures the sulcus depth in millimeters (mm), helping to diagnose periodontal disease. <strong>Scalers and curettes</strong> are used during non-surgical periodontal therapy to remove calculus and infected cementum.</p>
+    <br>
+    <p>Surgical instruments include <strong>forceps</strong> (for extractions), <strong>elevators</strong>, and <strong>bone chisels</strong>. Each instrument must be properly sterilized according to <strong>infection control protocols</strong>.</p>`,
+    module: 'instruments'
+  },
+  {
+    title: 'Oral Pathology',
+    subtitle: 'Lesson 3 • Diseases',
+    vocab: VOCAB.filter(v=>v.cat==='pathology'),
+    text: `<h3>🔬 Oral Pathology in English</h3>
+    <p><strong>Dental caries</strong> is an infectious, multifactorial disease caused by acidogenic bacteria — primarily <em>Streptococcus mutans</em> — that demineralize tooth structure. It progresses from enamel through dentin and may reach the pulp.</p>
+    <br>
+    <p><strong>Gingivitis</strong> is a reversible inflammation of the gingiva caused by bacterial plaque. If left untreated, it may progress to <strong>periodontitis</strong>, which involves irreversible destruction of the periodontium including bone loss.</p>
+    <br>
+    <p><strong>Pulpitis</strong> can be reversible (normal response to stimuli) or irreversible (persistent, spontaneous pain). An <strong>abscess</strong> is a collection of pus resulting from bacterial infection, which may be periapical or periodontal in origin.</p>`,
+    module: 'pathology'
+  },
+  {
+    title: 'Restorative Dentistry',
+    subtitle: 'Lesson 4 • Operative',
+    vocab: VOCAB.filter(v=>v.cat==='procedure').slice(0,2),
+    text: `<h3>🦷 Restorative Dentistry in English</h3>
+    <p><strong>Restorative dentistry</strong> aims to restore the function, integrity, and morphology of missing tooth structure. Common direct restorative materials include <strong>composite resin</strong> and <strong>glass ionomer cement (GIC)</strong>.</p>
+    <br>
+    <p>Cavity preparation follows the <em>G.V. Black classification</em>: Class I (pit and fissure), Class II (proximal surfaces of posterior teeth), Class III and IV (proximal surfaces of anterior teeth), and Class V (cervical areas). The principles of cavity preparation include <strong>outline form, resistance form, retention form, and finish</strong>.</p>
+    <br>
+    <p><strong>Dental adhesive systems</strong> (bonding agents) are used to achieve micromechanical retention with enamel and dentin. Modern adhesives follow etch-and-rinse or self-etch approaches.</p>`,
+    module: 'procedure'
+  },
+  {
+    title: 'Endodontics',
+    subtitle: 'Lesson 5 • Root Canal Therapy',
+    vocab: [{word:'Pulpectomy',phonetic:'/pʌlˈpɛktəmi/',translation:'Pulpectomía',example:'A pulpectomy removes the entire pulp tissue.',cat:'procedure'},{word:'Apex',phonetic:'/ˈeɪpɛks/',translation:'Ápice radicular',example:'The apex is the tip of the root.',cat:'anatomy'},{word:'Obturation',phonetic:'/ˌɒbtjʊˈreɪʃən/',translation:'Obturación',example:'Obturation seals the root canal system.',cat:'procedure'},{word:'Gutta-percha',phonetic:'/ˈɡʌtəˈpɜːrtʃə/',translation:'Gutapercha',example:'Gutta-percha is used to fill the canal space.',cat:'procedure'},{word:'Working length',phonetic:'/ˈwɜːrkɪŋ lɛŋθ/',translation:'Longitud de trabajo',example:'Working length determines the depth of instrumentation.',cat:'procedure'}],
+    text: `<h3>🦷 Endodontics in English</h3>
+    <p><strong>Endodontic therapy</strong> (root canal treatment) involves the removal of diseased pulp tissue, shaping and disinfection of the root canal system, and three-dimensional obturation to prevent reinfection.</p>
+    <br>
+    <p>The procedure begins with <strong>access cavity preparation</strong>, followed by <strong>working length determination</strong> using an electronic apex locator or radiographs. <strong>Chemomechanical preparation</strong> uses files (rotary NiTi or stainless steel) combined with irrigating solutions such as <strong>sodium hypochlorite (NaOCl)</strong> and <strong>EDTA</strong>.</p>
+    <br>
+    <p>Obturation is typically performed using gutta-percha with a sealer. The <strong>lateral condensation</strong> and <strong>warm vertical compaction</strong> techniques are commonly used in clinical practice.</p>`,
+    module: 'procedure'
+  },
+  {
+    title: 'Periodontics',
+    subtitle: 'Lesson 6 • Gum Disease',
+    vocab: [{word:'Probing depth',phonetic:'/ˈproʊbɪŋ dɛpθ/',translation:'Profundidad de sondaje',example:'Normal probing depth is 1-3mm.',cat:'anatomy'},{word:'Bone loss',phonetic:'/boʊn lɒs/',translation:'Pérdida ósea',example:'Radiographic bone loss indicates periodontitis.',cat:'pathology'},{word:'Root planing',phonetic:'/ruːt ˈpleɪnɪŋ/',translation:'Alisado radicular',example:'Root planing smooths the root surface.',cat:'procedure'},{word:'Pocket',phonetic:'/ˈpɒkɪt/',translation:'Bolsa periodontal',example:'Deep pockets harbor pathogenic bacteria.',cat:'pathology'},{word:'Furcation',phonetic:'/fɜːrˈkeɪʃən/',translation:'Afectación de furca',example:'Furcation involvement is graded I, II, or III.',cat:'anatomy'}],
+    text: `<h3>🦷 Periodontics in English</h3>
+    <p><strong>Periodontics</strong> is the specialty concerned with the prevention, diagnosis, and treatment of diseases affecting the supporting structures of the teeth. The <strong>2017 World Workshop Classification</strong> categorizes periodontal diseases into gingivitis and periodontitis, with staging and grading systems.</p>
+    <br>
+    <p>Clinical parameters include <strong>probing depth (PD)</strong>, <strong>clinical attachment level (CAL)</strong>, <strong>bleeding on probing (BOP)</strong>, and <strong>furcation involvement</strong>. Radiographic assessment reveals alveolar bone levels.</p>
+    <br>
+    <p>Treatment follows a systematic approach: patient education, <strong>scaling and root planing (SRP)</strong>, re-evaluation, and if needed, surgical intervention. Periodontal maintenance therapy is essential for long-term success.</p>`,
+    module: 'pathology'
+  },
+  {
+    title: 'Oral Surgery',
+    subtitle: 'Lesson 7 • Surgical Procedures',
+    vocab: [{word:'Flap',phonetic:'/flæp/',translation:'Colgajo',example:'A mucoperiosteal flap provides surgical access.',cat:'procedure'},{word:'Suture',phonetic:'/ˈsuːtʃər/',translation:'Sutura',example:'Interrupted sutures close the surgical wound.',cat:'procedure'},{word:'Alveolus',phonetic:'/ælˈviːələs/',translation:'Alvéolo',example:'The alveolus fills with a blood clot after extraction.',cat:'anatomy'},{word:'Hemostasis',phonetic:'/ˌhiːməˈsteɪsɪs/',translation:'Hemostasia',example:'Pressure with gauze achieves hemostasis.',cat:'procedure'},{word:'Osteotomy',phonetic:'/ɒstɪˈɒtəmi/',translation:'Osteotomía',example:'Osteotomy refers to surgical cutting of bone.',cat:'procedure'}],
+    text: `<h3>✂️ Oral Surgery in English</h3>
+    <p><strong>Oral and maxillofacial surgery</strong> encompasses dentoalveolar surgery, implant placement, trauma management, and treatment of cysts and tumors. The most common procedure is <strong>tooth extraction</strong>.</p>
+    <br>
+    <p>Simple extractions use <strong>forceps</strong> and <strong>elevators</strong>, while surgical extractions require raising a <strong>mucoperiosteal flap</strong>, bone removal (<strong>ostectomy</strong>), and tooth sectioning. Proper <strong>suturing technique</strong> promotes wound healing.</p>
+    <br>
+    <p>Post-operative instructions include avoiding smoking, spitting, and strenuous activity. Complications include <strong>dry socket (alveolar osteitis)</strong>, hemorrhage, nerve injury, and infection. Antibiotic prophylaxis is indicated for at-risk patients.</p>`,
+    module: 'procedure'
+  },
+  {
+    title: 'Dental Radiology',
+    subtitle: 'Lesson 8 • Imaging',
+    vocab: [{word:'Periapical radiograph',phonetic:'/ˌpɛri.ˈeɪpɪkəl ˈreɪdiəˌɡrɑːf/',translation:'Radiografía periapical',example:'PA radiographs show the entire tooth and surrounding bone.',cat:'procedure'},{word:'Bitewing',phonetic:'/ˈbaɪtwɪŋ/',translation:'Radiografía de aleta de mordida',example:'Bitewings detect interproximal caries.',cat:'procedure'},{word:'Panoramic',phonetic:'/ˌpænəˈræmɪk/',translation:'Radiografía panorámica',example:'A panoramic shows all teeth and supporting structures.',cat:'procedure'},{word:'Radiolucency',phonetic:'/ˌreɪdioʊˈluːsənsi/',translation:'Radiolucidez',example:'A periapical abscess appears radiolucent.',cat:'pathology'},{word:'Radiopacity',phonetic:'/ˌreɪdioʊˈpæsɪti/',translation:'Radiopacidad',example:'Amalgam fillings appear radiopaque.',cat:'pathology'}],
+    text: `<h3>📡 Dental Radiology in English</h3>
+    <p><strong>Dental radiographs</strong> are essential diagnostic tools. <strong>Intraoral</strong> radiographs include <strong>periapical (PA)</strong>, <strong>bitewing (BW)</strong>, and <strong>occlusal</strong> views. <strong>Extraoral</strong> options include panoramic (OPG), lateral cephalometric, and CBCT.</p>
+    <br>
+    <p>When interpreting radiographs, we describe lesions as <strong>radiolucent</strong> (dark areas — fluid, gas, soft tissue), <strong>radiopaque</strong> (bright/white — bone, enamel, metal), or <strong>mixed</strong>. Location, size, shape, margins, and effect on adjacent structures are documented.</p>
+    <br>
+    <p><strong>CBCT (Cone Beam Computed Tomography)</strong> provides 3D imaging, invaluable for implant planning, complex extractions, and endodontic diagnosis. Radiation protection (lead apron, thyroid shield) is mandatory.</p>`,
+    module: 'anatomy'
+  },
+  {
+    title: 'Professional Ethics',
+    subtitle: 'Lesson 9 • Ethics & Communication',
+    vocab: [{word:'Informed consent',phonetic:'/ɪnˈfɔːrmd kənˈsɛnt/',translation:'Consentimiento informado',example:'Informed consent is required before any procedure.',cat:'procedure'},{word:'Confidentiality',phonetic:'/ˌkɒnfɪˌdɛnʃiˈæləti/',translation:'Confidencialidad',example:'Patient confidentiality must always be maintained.',cat:'procedure'},{word:'Referral',phonetic:'/rɪˈfɜːrəl/',translation:'Derivación / Referido',example:'A referral to a specialist may be necessary.',cat:'procedure'},{word:'Diagnosis',phonetic:'/ˌdaɪəɡˈnoʊsɪs/',translation:'Diagnóstico',example:'An accurate diagnosis guides treatment planning.',cat:'procedure'},{word:'Prognosis',phonetic:'/prɒɡˈnoʊsɪs/',translation:'Pronóstico',example:'The prognosis depends on patient compliance.',cat:'procedure'}],
+    text: `<h3>⚖️ Dental Ethics & Communication in English</h3>
+    <p>Professional dental ethics is founded on four principles: <strong>autonomy</strong> (patient's right to decide), <strong>beneficence</strong> (do good), <strong>non-maleficence</strong> (do no harm), and <strong>justice</strong> (equitable treatment).</p>
+    <br>
+    <p><strong>Informed consent</strong> requires that patients understand the diagnosis, proposed treatment, alternatives, risks, and benefits in language they understand. Documentation in the patient record is essential.</p>
+    <br>
+    <p>Effective <strong>clinical communication</strong> uses active listening, empathy, and clear terminology. When presenting a treatment plan: <em>"Based on my examination, you have a cavity on your upper right molar. I recommend a composite resin restoration. The procedure takes approximately 45 minutes..."</em></p>`,
+    module: 'procedure'
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  { q:'What is the hardest substance in the human body?', opts:['Dentin','Enamel','Cementum','Bone'], ans:1, exp:'Enamel is the outermost layer of the crown and the hardest substance produced by the body.' },
+  { q:'Which instrument measures periodontal pocket depth?', opts:['Explorer','Excavator','Periodontal probe','Mirror'], ans:2, exp:'The periodontal probe measures the sulcus/pocket depth in millimeters.' },
+  { q:'Root canal treatment is also known as:', opts:['Extraction','Endodontic therapy','Scaling','Gingivectomy'], ans:1, exp:'Endodontic therapy involves removal of diseased pulp and obturation of root canals.' },
+  { q:'What does BOP stand for in periodontal assessment?', opts:['Bone on Probe','Bleeding on Probing','Basic Oral Protocol','Bifurcation on Panoramic'], ans:1, exp:'BOP (Bleeding on Probing) is a key clinical indicator of gingival inflammation.' },
+  { q:'Gutta-percha is used in:', opts:['Scaling','Composite bonding','Root canal obturation','Gingivectomy'], ans:2, exp:'Gutta-percha is the primary material used to obturate (fill) the root canal system.' },
+  { q:'Which of these is a REVERSIBLE condition?', opts:['Periodontitis','Irreversible pulpitis','Gingivitis','Alveolar bone loss'], ans:2, exp:'Gingivitis is reversible with improved oral hygiene and professional care.' },
+  { q:'An explorer is used to:', opts:['Measure pocket depth','Remove calculus','Detect carious lesions','Irrigate the canal'], ans:2, exp:'The explorer (probe) detects carious lesions by tactile sensation.' },
+  { q:'Which layer covers the root surface?', opts:['Enamel','Dentin','Pulp','Cementum'], ans:3, exp:'Cementum covers the root and connects to the periodontal ligament.' },
+  { q:'Periapical radiographs show:', opts:['Only the crowns','The entire tooth and surrounding bone','Only interproximal caries','The TMJ'], ans:1, exp:'PA radiographs capture the whole tooth from crown to root apex and surrounding bone.' },
+  { q:'"Informed consent" means:', opts:['The patient pays before treatment','Patient agrees with full understanding','The dentist decides treatment','Filing insurance forms'], ans:1, exp:'Informed consent requires the patient to understand and agree to treatment with full knowledge of risks and alternatives.' },
+  { q:'NaOCl in endodontics refers to:', opts:['Sodium chloride','Sodium hypochlorite','Nitrogen oxide','None'], ans:1, exp:'Sodium hypochlorite (NaOCl) is the primary irrigating solution used during root canal treatment.' },
+  { q:'Furcation involvement means:', opts:['Crown fracture','Bone loss between roots','Pulp exposure','Gingival recession'], ans:1, exp:'Furcation involvement refers to destruction of bone in the area between the roots of multi-rooted teeth.' },
+  { q:'Which radiograph is BEST for detecting interproximal caries?', opts:['Periapical','Panoramic','Bitewing','Occlusal'], ans:2, exp:'Bitewing radiographs are specifically designed to detect interproximal (between teeth) caries.' },
+  { q:'The periodontal ligament (PDL) connects:', opts:['Enamel to dentin','Cementum to alveolar bone','Pulp to dentin','Crown to root'], ans:1, exp:'The PDL is a fibrous connective tissue that connects cementum of the root to the alveolar bone.' },
+  { q:'CBCT stands for:', opts:['Cone Beam Computed Tomography','Clinical Bone Chart Technique','Cervical Bone Curvature Test','None of the above'], ans:0, exp:'CBCT (Cone Beam Computed Tomography) provides 3D imaging for dental diagnosis and treatment planning.' },
+  { q:'Which G.V. Black class involves pits and fissures?', opts:['Class II','Class I','Class III','Class V'], ans:1, exp:'Class I cavities are located in pits and fissures of posterior teeth and lingual surfaces of anterior teeth.' },
+  { q:'Normal probing depth in a healthy adult is:', opts:['5–8 mm','1–3 mm','4–6 mm','0–1 mm'], ans:1, exp:'Normal probing depth in a healthy periodontium ranges from 1 to 3 mm.' },
+  { q:'Which bacteria is primarily associated with dental caries?', opts:['Porphyromonas gingivalis','Streptococcus mutans','Treponema denticola','Actinomyces israelii'], ans:1, exp:'Streptococcus mutans is the main acidogenic bacterium responsible for initiating dental caries.' },
+  { q:'Dry socket (alveolar osteitis) occurs after:', opts:['Root canal treatment','Tooth scaling','Tooth extraction','Composite placement'], ans:2, exp:'Dry socket is a painful complication of tooth extraction where the blood clot is lost from the socket.' },
+  { q:'What does CAL stand for in periodontics?', opts:['Calculus Attachment Level','Clinical Attachment Level','Crown Alveolar Length','Cervical Anatomical Landmark'], ans:1, exp:'CAL (Clinical Attachment Level) measures the distance from the cementoenamel junction to the base of the pocket.' },
+  { q:'Which material is used as a root canal sealer alongside gutta-percha?', opts:['Zinc phosphate cement','Composite resin','Endodontic sealer','Glass ionomer'], ans:2, exp:'Endodontic sealers fill the space between gutta-percha points and canal walls during obturation.' },
+  { q:'The four principles of dental ethics are:', opts:['Autonomy, beneficence, non-maleficence, justice','Respect, honesty, care, silence','Autonomy, loyalty, justice, privacy','Treatment, diagnosis, consent, records'], ans:0, exp:'Dental ethics is founded on autonomy (patient rights), beneficence (do good), non-maleficence (do no harm), and justice (equitable care).' },
+  { q:'An abscess in dentistry is:', opts:['A benign cyst','A collection of pus from bacterial infection','Bone resorption around the root','Calcified plaque on teeth'], ans:1, exp:'A dental abscess is a localized collection of pus resulting from bacterial infection, usually periapical or periodontal.' },
+  { q:'Scaling and root planing (SRP) is a treatment for:', opts:['Dental caries','Irreversible pulpitis','Periodontal disease','Tooth sensitivity'], ans:2, exp:'SRP is the first-line non-surgical treatment for periodontal disease, removing calculus and biofilm from root surfaces.' },
+];
+
+// ── TRUE/FALSE QUESTIONS (dedicated dataset) ──
+const TF_QUESTIONS = [
+  { statement:'Enamel is the hardest substance in the human body.', ans:true, exp:'Correct! Enamel is the hardest biological tissue, composed of ~96% hydroxyapatite crystals.' },
+  { statement:'The periodontal probe measures pocket depth in centimeters.', ans:false, exp:'Incorrect. The probe measures pocket depth in millimeters (mm), not centimeters.' },
+  { statement:'Gingivitis is a reversible condition if treated properly.', ans:true, exp:'Correct! Unlike periodontitis, gingivitis does not involve bone loss and is fully reversible with proper care.' },
+  { statement:'Gutta-percha is used to irrigate the root canal during treatment.', ans:false, exp:'Incorrect. Gutta-percha is used for OBTURATION (filling) of the canal. NaOCl is the main irrigant.' },
+  { statement:'A bitewing radiograph is best for detecting interproximal caries.', ans:true, exp:'Correct! Bitewings specifically capture the crowns of both upper and lower teeth and the interproximal areas.' },
+  { statement:'Pulpitis is always irreversible and always requires extraction.', ans:false, exp:'Incorrect. Reversible pulpitis can heal with a simple restoration. Irreversible pulpitis requires RCT, not necessarily extraction.' },
+  { statement:'The cementum covers the crown of the tooth.', ans:false, exp:'Incorrect. Cementum covers the ROOT surface, not the crown. The crown is covered by enamel.' },
+  { statement:'Informed consent must be obtained before any dental procedure.', ans:true, exp:'Correct! Ethical and legal standards require patients to be informed and consent before any treatment.' },
+  { statement:'Scaling and root planing (SRP) is a surgical procedure.', ans:false, exp:'Incorrect. SRP is a NON-SURGICAL periodontal treatment performed without raising a flap.' },
+  { statement:'Periodontitis involves irreversible destruction of supporting bone.', ans:true, exp:'Correct! Unlike gingivitis, periodontitis results in permanent loss of alveolar bone and attachment.' },
+  { statement:'Streptococcus mutans is the main bacteria causing dental caries.', ans:true, exp:'Correct! S. mutans is an acidogenic bacterium that ferments sugars to produce acids that demineralize tooth structure.' },
+  { statement:'Normal probing depth in a healthy adult exceeds 5 mm.', ans:false, exp:'Incorrect. Normal probing depth is 1–3 mm. Depths of 4 mm or more indicate periodontal disease.' },
+  { statement:'Sodium hypochlorite (NaOCl) is used as an irrigant during root canal treatment.', ans:true, exp:'Correct! NaOCl dissolves organic tissue and has antimicrobial properties, making it the primary endodontic irrigant.' },
+  { statement:'CBCT provides two-dimensional imaging of dental structures.', ans:false, exp:'Incorrect. CBCT (Cone Beam Computed Tomography) provides THREE-DIMENSIONAL imaging of dental and maxillofacial structures.' },
+  { statement:'Class I cavities involve the proximal surfaces of posterior teeth.', ans:false, exp:'Incorrect. Class II cavities involve proximal surfaces of POSTERIOR teeth. Class I involves pits and fissures.' },
+  { statement:'Dry socket is a complication that can occur after tooth extraction.', ans:true, exp:'Correct! Alveolar osteitis (dry socket) occurs when the blood clot is dislodged from the extraction socket.' },
+  { statement:'The pulp contains nerves and blood vessels.', ans:true, exp:'Correct! The dental pulp is soft connective tissue containing nerves, blood vessels, and lymphatics.' },
+  { statement:'BOP stands for Bone on Probe in periodontal assessment.', ans:false, exp:'Incorrect. BOP stands for BLEEDING ON PROBING, a key indicator of gingival inflammation.' },
+  { statement:'Furcation involvement is only seen in single-rooted teeth.', ans:false, exp:'Incorrect. Furcation involvement only occurs in MULTI-ROOTED teeth (molars and premolars), not single-rooted teeth.' },
+  { statement:'The periodontal ligament connects the cementum to the alveolar bone.', ans:true, exp:'Correct! The PDL is a fibrous connective tissue that anchors the tooth root to the surrounding alveolar bone.' },
+];
+
+const WORD_SEARCH_WORDS = ['ENAMEL','PULP','DENTIN','CROWN','ROOT','CARIES','PROBE','CALCULUS','APEX','GINGIVA'];
+const MEMORY_PAIRS = [
+  ['Enamel','Esmalte'],['Caries','Cavity'],['Probe','Sonda'],['Apex','Ápex'],
+  ['Crown','Corona'],['Pulp','Pulpa'],['Abscess','Absceso'],['Curettage','Legrado']
+];
+
+const CLINICAL_CASES = [
+  {
+    id:'CASE-001',
+    title:'Irreversible Pulpitis',
+    chief:'Chief Complaint: "I have severe, spontaneous tooth pain that keeps me awake at night."',
+    hx:'Medical History: Patient is a 28-year-old female. No significant medical history. No medications. No allergies.',
+    exam:'Clinical Examination: Upper right first molar (#16). Deep carious lesion involving the pulp. Percussion positive (+). Palpation negative (-). Probing depths within normal limits. Tooth is vital to cold but response lingers >30 seconds.',
+    rx:'Radiographic Findings: Deep carious lesion approaching the pulp chamber. Slight widening of the periodontal ligament space at the apex. No periapical pathology evident.',
+    dx:'Diagnosis: Irreversible pulpitis, symptomatic. Normal apical tissues.',
+    questions: [
+      { q:'What is the MOST appropriate treatment for this case?', opts:['Extraction','Pulpectomy / RCT','Composite restoration','Analgesics only'], ans:1 },
+      { q:'Which irrigating solution is primarily used during root canal therapy?', opts:['Chlorhexidine 0.12%','Hydrogen peroxide','Sodium hypochlorite 5.25%','Saline'], ans:2 },
+      { q:'Percussion positivity in this case indicates:', opts:['Healthy periodontium','Normal pulp status','Periradicular inflammation','No treatment needed'], ans:2 }
+    ]
+  },
+  {
+    id:'CASE-002',
+    title:'Stage III Grade B Periodontitis',
+    chief:'Chief Complaint: "My gums bleed when I brush and my teeth feel loose."',
+    hx:'Medical History: 45-year-old male. Smoker (10 pack-years). Type 2 diabetes, controlled. Takes metformin.',
+    exam:'Clinical Examination: Generalized erythematous, edematous gingiva. BOP 65%. Probing depths 4-7mm. Furcation Class II on #36, #46. Tooth mobility Class I multiple sites.',
+    rx:'Radiographic Findings: Panoramic reveals generalized horizontal bone loss of 30-50% of root length. Vertical bone defect on distal of #36.',
+    dx:'Diagnosis: Generalized Stage III Grade B Periodontitis, modified by smoking and diabetes.',
+    questions: [
+      { q:'What is the FIRST step in periodontal treatment?', opts:['Surgical flap','Scaling and root planing','Antibiotics','Extraction'], ans:1 },
+      { q:'Smoking is a risk factor that modifies the grade to:', opts:['Grade A','Grade B','Grade C','No modification'], ans:1 },
+      { q:'Furcation Class II indicates:', opts:['Probe enters furcation slightly','Probe enters but does not pass through','Probe passes completely through','No furcation involvement'], ans:1 }
+    ]
+  },
+  {
+    id:'CASE-003',
+    title:'Class II Composite Restoration',
+    chief:'Chief Complaint: "My dentist says I need a filling on my back tooth."',
+    hx:'Medical History: 19-year-old male student. Healthy. No medications.',
+    exam:'Clinical Examination: Lower left second premolar (#35). Carious lesion on mesial proximal surface. No symptoms. Vitality test positive, normal response.',
+    rx:'Radiographic Findings: Bitewing shows radiolucent lesion penetrating into outer dentin on mesial surface of #35.',
+    dx:'Diagnosis: Enamel-dentin caries, mesial surface #35. G.V. Black Class II cavity.',
+    questions: [
+      { q:'What type of radiograph best detects this lesion?', opts:['Periapical','Panoramic','Bitewing','Occlusal'], ans:2 },
+      { q:'A Class II cavity involves:', opts:['Pits and fissures','Proximal surfaces of posterior teeth','Proximal surfaces of anterior teeth','Cervical areas'], ans:1 },
+      { q:'The best restorative material for an aesthetic Class II is:', opts:['Amalgam','Composite resin','Glass ionomer','Gold inlay'], ans:1 }
+    ]
+  },
+  {
+    id:'CASE-004',
+    title:'Impacted Third Molar',
+    chief:'Chief Complaint: "I have pain and swelling at the back of my lower jaw."',
+    hx:'Medical History: 22-year-old female. Healthy. No medications.',
+    exam:'Clinical Examination: Partially erupted lower left third molar (#38). Pericoronitis: erythema, edema, exudate from pericoronal flap. Trismus present. Temperature 37.8°C.',
+    rx:'Radiographic Findings: Panoramic shows mesioangular impacted #38 with insufficient space for eruption. Root formation complete. Adjacent tooth #37 shows no root resorption.',
+    dx:'Diagnosis: Acute pericoronitis associated with mesioangular impacted lower left third molar.',
+    questions: [
+      { q:'What is pericoronitis?', opts:['Infection of the pulp','Inflammation around a partially erupted tooth','Fracture of the alveolar bone','Cyst formation'], ans:1 },
+      { q:'Mesioangular impaction means the tooth is:', opts:['Tilted toward the midline','Tilted distally','Completely horizontal','Inverted'], ans:0 },
+      { q:'Definitive treatment for recurring pericoronitis is:', opts:['Antibiotics alone','Operculectomy only','Surgical extraction','Observation'], ans:2 }
+    ]
+  }
+];
+
+const READING_PASSAGES = [
+  {
+    title: 'Periodontal Disease: Pathogenesis and Classification',
+    titleEs: 'Enfermedad Periodontal: Patogénesis y Clasificación',
+    text: `Periodontal disease encompasses a group of inflammatory conditions affecting the supporting structures of the teeth, including the gingiva, periodontal ligament, alveolar bone, and cementum. The pathogenesis is fundamentally driven by the host immune-inflammatory response to a dysbiotic subgingival microbial community.
+
+The primary etiological factor is the subgingival biofilm, which contains key pathogens such as Porphyromonas gingivalis, Tannerella forsythia, and Treponema denticola — collectively known as the "red complex." These organisms produce virulence factors that activate the host immune response, leading to the release of pro-inflammatory cytokines (IL-1β, TNF-α, IL-6) and matrix metalloproteinases (MMPs).
+
+The 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases introduced a Staging and Grading system. Staging (I–IV) reflects the severity and complexity of disease, based on attachment loss, bone loss, and tooth loss. Grading (A–C) reflects the rate of disease progression and incorporates risk factors such as smoking and diabetes.`,
+    textEs: `La enfermedad periodontal abarca un grupo de condiciones inflamatorias que afectan las estructuras de soporte de los dientes, incluyendo la encía, el ligamento periodontal, el hueso alveolar y el cemento. La patogénesis está fundamentalmente impulsada por la respuesta inmuno-inflamatoria del huésped ante una comunidad microbiana subgingival disbiótica.
+
+El factor etiológico primario es la biopelícula subgingival, que contiene patógenos clave como Porphyromonas gingivalis, Tannerella forsythia y Treponema denticola — conocidos colectivamente como el "complejo rojo." Estos microorganismos producen factores de virulencia que activan la respuesta inmune del huésped, llevando a la liberación de citocinas proinflamatorias (IL-1β, TNF-α, IL-6) y metaloproteinasas de la matriz (MMPs).
+
+El Taller Mundial 2017 sobre la Clasificación de Enfermedades Periodontales y Peri-implantarias introdujo un sistema de Estadificación y Clasificación. La estadificación (I–IV) refleja la severidad y complejidad de la enfermedad, basada en la pérdida de inserción, pérdida ósea y pérdida dentaria. La clasificación (A–C) refleja la tasa de progresión de la enfermedad e incorpora factores de riesgo como el tabaquismo y la diabetes.`,
+    questions: [
+      { q:'Which bacteria are part of the "red complex"?', qEs:'¿Qué bacterias forman parte del "complejo rojo"?', opts:['S. mutans, S. sobrinus','P. gingivalis, T. forsythia, T. denticola','A. actinomycetemcomitans, F. nucleatum','None of the above'], ans:1 },
+      { q:'What does "Grade C" in the 2017 classification indicate?', qEs:'¿Qué indica el "Grado C" en la clasificación 2017?', opts:['Mild disease / Enfermedad leve','Slow progression / Progresión lenta','Rapid progression with modifying factors / Progresión rápida con factores modificantes','No bone loss / Sin pérdida ósea'], ans:2 },
+      { q:'Matrix metalloproteinases (MMPs) are responsible for:', qEs:'Las metaloproteinasas de la matriz (MMPs) son responsables de:', opts:['Biofilm formation / Formación de biopelícula','Breakdown of connective tissue / Destrucción del tejido conectivo','Bone mineralization / Mineralización ósea','Enamel formation / Formación del esmalte'], ans:1 }
+    ]
+  },
+  {
+    title: 'Endodontic Irrigation: Principles and Protocols',
+    titleEs: 'Irrigación Endodóntica: Principios y Protocolos',
+    text: `Effective irrigation is one of the most critical steps in root canal treatment. The primary objectives of endodontic irrigation include tissue dissolution, antimicrobial action, debris removal, lubrication, and smear layer elimination.
+
+Sodium hypochlorite (NaOCl) remains the gold standard irrigant due to its broad-spectrum antimicrobial activity and ability to dissolve organic tissue. Concentrations range from 1% to 5.25%, with higher concentrations being more bactericidal but also more cytotoxic.
+
+Ethylenediaminetetraacetic acid (EDTA) is used as a chelating agent to remove the inorganic component of the smear layer. The combination of NaOCl followed by EDTA is considered optimal for smear layer removal and enhances the penetration of sealers into dentinal tubules.
+
+Newer adjuncts such as chlorhexidine (CHX), MTAD, and photodynamic therapy (PDT) have shown promise as supplementary irrigants. However, a precipitate forms when CHX and NaOCl are combined, necessitating an intermediate rinse with saline or distilled water.`,
+    textEs: `La irrigación efectiva es uno de los pasos más críticos en el tratamiento de conductos radiculares. Los objetivos primarios de la irrigación endodóntica incluyen la disolución tisular, acción antimicrobiana, remoción de detritos, lubricación y eliminación del barro dentinario.
+
+El hipoclorito de sodio (NaOCl) sigue siendo el irrigante de referencia por su actividad antimicrobiana de amplio espectro y su capacidad de disolver tejido orgánico. Las concentraciones varían de 1% a 5.25%; las más altas son más bactericidas pero también más citotóxicas.
+
+El ácido etilendiaminotetraacético (EDTA) se usa como agente quelante para remover el componente inorgánico del barro dentinario. La combinación de NaOCl seguido de EDTA se considera óptima para la eliminación del barro dentinario y mejora la penetración de los selladores en los túbulos dentinarios.
+
+Nuevos coadyuvantes como la clorhexidina (CHX), MTAD y la terapia fotodinámica (PDT) han mostrado promesa como irrigantes suplementarios. Sin embargo, se forma un precipitado cuando se combinan CHX y NaOCl, lo que requiere un enjuague intermedio con solución salina o agua destilada.`,
+    questions: [
+      { q:'Why is an intermediate rinse needed between NaOCl and CHX?', qEs:'¿Por qué se necesita un enjuague intermedio entre NaOCl y CHX?', opts:['They are the same solution / Son la misma solución','They form a precipitate when combined / Forman un precipitado al combinarse','NaOCl inactivates CHX completely / El NaOCl inactiva completamente el CHX','To reduce temperature / Para reducir temperatura'], ans:1 },
+      { q:'EDTA functions as:', qEs:'El EDTA funciona como:', opts:['An antimicrobial agent / Agente antimicrobiano','A chelating agent removing inorganic smear layer / Agente quelante que remueve el barro inorgánico','A pulp dissolver / Disolvente pulpar','An anesthetic / Anestésico'], ans:1 },
+      { q:'Higher concentrations of NaOCl are:', qEs:'Las concentraciones más altas de NaOCl son:', opts:['Less effective and less toxic / Menos efectivas y menos tóxicas','More bactericidal but more cytotoxic / Más bactericidas pero más citotóxicas','Safer for the periapex / Más seguras para el periápice','Recommended for all cases / Recomendadas para todos los casos'], ans:1 }
+    ]
+  },
+  {
+    title: 'Oral Potentially Malignant Disorders (OPMDs)',
+    titleEs: 'Trastornos Orales Potencialmente Malignos (TOPMs)',
+    text: `Oral potentially malignant disorders (OPMDs) represent a group of lesions and conditions with an increased risk of malignant transformation to oral squamous cell carcinoma (OSCC). Early recognition and management are critical for favorable patient outcomes.
+
+Leukoplakia is defined as a white plaque of questionable risk that cannot be characterized as any other definable lesion. It is the most common OPMD. Erythroplakia, a red mucosal lesion, carries a higher malignant transformation rate (up to 50%). Erythroleukoplakia (mixed red and white) is also considered high risk.
+
+Risk factors for OPMDs and OSCC include tobacco (smoking and smokeless), alcohol, betel quid, human papillomavirus (HPV-16), chronic trauma, and immunosuppression. The synergistic effect of tobacco and alcohol significantly amplifies risk.
+
+Biopsy is essential for diagnosis. Histopathological evaluation assesses the degree of epithelial dysplasia: mild, moderate, or severe, with severe dysplasia merging with carcinoma in situ. Management ranges from elimination of risk factors and close monitoring to surgical excision or ablation.`,
+    textEs: `Los trastornos orales potencialmente malignos (TOPMs) representan un grupo de lesiones y condiciones con mayor riesgo de transformación maligna hacia carcinoma oral de células escamosas (COCE). El reconocimiento y manejo tempranos son críticos para resultados favorables.
+
+La leucoplasia se define como una placa blanca de riesgo cuestionable que no puede caracterizarse como ninguna otra lesión definible. Es el TOPM más común. La eritroplasia, una lesión mucosa roja, tiene una mayor tasa de transformación maligna (hasta 50%). La eritroleucoplasia (roja y blanca mixta) también se considera de alto riesgo.
+
+Los factores de riesgo para TOPMs y COCE incluyen el tabaco (fumado y sin humo), alcohol, betel, virus del papiloma humano (VPH-16), trauma crónico e inmunosupresión. El efecto sinérgico del tabaco y el alcohol amplifica significativamente el riesgo.
+
+La biopsia es esencial para el diagnóstico. La evaluación histopatológica evalúa el grado de displasia epitelial: leve, moderada o severa, con la displasia severa fusionándose con el carcinoma in situ. El manejo varía desde la eliminación de factores de riesgo y monitoreo hasta escisión quirúrgica o ablación.`,
+    questions: [
+      { q:'Which OPMD has the highest malignant transformation rate?', qEs:'¿Qué TOPM tiene la mayor tasa de transformación maligna?', opts:['Leukoplakia / Leucoplasia','Oral lichen planus / Liquen plano oral','Erythroplakia / Eritroplasia','Nicotine stomatitis / Estomatitis nicotínica'], ans:2 },
+      { q:'What is essential for definitive diagnosis of an OPMD?', qEs:'¿Qué es esencial para el diagnóstico definitivo de un TOPM?', opts:['Clinical inspection only / Solo inspección clínica','Cytology smear / Citología exfoliativa','Biopsy and histopathological examination / Biopsia y examen histopatológico','Culture / Cultivo'], ans:2 },
+      { q:'HPV-16 is associated with:', qEs:'El VPH-16 está asociado con:', opts:['Dental caries / Caries dental','Periodontal disease / Enfermedad periodontal','Oropharyngeal and oral cancers / Cánceres orofaríngeos y orales','Candidiasis / Candidiasis'], ans:2 }
+    ]
+  }
+];
+
+const PRONUNCIATIONS = [
+  {word:'periodontitis',phonetic:'/ˌpɛr.i.oʊ.dɒnˈtaɪ.tɪs/',def:'Inflammatory disease of the periodontium',defEs:'Enfermedad inflamatoria del periodonto'},
+  {word:'anaesthesia',phonetic:'/ˌæn.ɪsˈθiː.zi.ə/',def:'Loss of sensation induced for dental procedures',defEs:'Pérdida de sensación inducida para procedimientos dentales'},
+  {word:'hemorrhage',phonetic:'/ˈhɛm.ər.ɪdʒ/',def:'Profuse bleeding from blood vessels',defEs:'Sangrado profuso de los vasos sanguíneos'},
+  {word:'pulpectomy',phonetic:'/pʌlˈpɛk.tə.mi/',def:'Surgical removal of the dental pulp',defEs:'Extirpación quirúrgica de la pulpa dental'},
+  {word:'calculus',phonetic:'/ˈkæl.kjʊ.ləs/',def:'Mineralized plaque deposits on tooth surfaces',defEs:'Depósitos de placa mineralizada en las superficies dentales'},
+  {word:'gingivitis',phonetic:'/ˌdʒɪn.dʒɪˈvaɪ.tɪs/',def:'Inflammation of the gingival tissue',defEs:'Inflamación del tejido gingival'},
+  {word:'furcation',phonetic:'/fɜːrˈkeɪ.ʃən/',def:'Area between roots of multi-rooted teeth',defEs:'Área entre las raíces de dientes multirradiculares'},
+  {word:'obturation',phonetic:'/ˌɒb.tjʊˈreɪ.ʃən/',def:'Sealing of the root canal with filling material',defEs:'Sellado del conducto radicular con material obturador'},
+  {word:'malocclusion',phonetic:'/ˌmæl.əˈkluː.ʒən/',def:'Improper alignment of the teeth when biting',defEs:'Alineación incorrecta de los dientes al morder'},
+  {word:'osteotomy',phonetic:'/ˌɒs.tiˈɒt.ə.mi/',def:'Surgical cutting of bone tissue',defEs:'Corte quirúrgico del tejido óseo'},
+  {word:'enamel',phonetic:'/ɪˈnæm.əl/',def:'Hardest substance in the human body covering the crown',defEs:'Sustancia más dura del cuerpo humano que cubre la corona'},
+  {word:'cementum',phonetic:'/sɪˈmen.təm/',def:'Calcified tissue covering the root surface',defEs:'Tejido calcificado que recubre la superficie radicular'},
+  {word:'dentin',phonetic:'/ˈden.tɪn/',def:'Calcified tissue forming the bulk of the tooth',defEs:'Tejido calcificado que forma el mayor volumen del diente'},
+  {word:'periapical',phonetic:'/ˌpɛr.iˈeɪ.pɪ.kəl/',def:'Relating to the area at the root apex',defEs:'Relativo al área en el ápice radicular'},
+  {word:'prophylaxis',phonetic:'/ˌproʊ.fɪˈlæk.sɪs/',def:'Preventive dental treatment or cleaning',defEs:'Tratamiento dental preventivo o limpieza profesional'},
+  {word:'radiolucent',phonetic:'/ˌreɪ.di.oʊˈluː.snt/',def:'Dark area on radiograph permitting X-ray passage',defEs:'Área oscura en la radiografía que permite el paso de rayos X'},
+  {word:'occlusion',phonetic:'/əˈkluː.ʒən/',def:'The way upper and lower teeth come together',defEs:'La forma en que los dientes superiores e inferiores se contactan'},
+  {word:'apicoectomy',phonetic:'/ˌeɪ.pɪ.koʊˈek.tə.mi/',def:'Surgical removal of the root apex',defEs:'Extirpación quirúrgica del ápice radicular'},
+  {word:'xerostomia',phonetic:'/ˌzɪər.əˈstoʊ.mi.ə/',def:'Dry mouth due to reduced salivary flow',defEs:'Boca seca por reducción del flujo salival'},
+  {word:'trismus',phonetic:'/ˈtrɪz.məs/',def:'Limited mouth opening due to muscle spasm',defEs:'Apertura bucal limitada por espasmo muscular'},
+];
+
+const SEQUENCES = {
+  endo: {
+    title: 'Endodontic Treatment Steps',
+    steps: [
+      'Administer local anesthesia (anestesia local)',
+      'Place rubber dam isolation (dique de goma)',
+      'Access cavity preparation (apertura cameral)',
+      'Pulp extirpation / pulpectomy (pulpectomía)',
+      'Working length determination (longitud de trabajo)',
+      'Chemomechanical preparation (preparación quimiomecánica)',
+      'Irrigation with NaOCl and EDTA',
+      'Dry canals and place intracanal medication',
+      'Obturation with gutta-percha and sealer',
+      'Coronal restoration (restauración coronal)'
+    ]
+  },
+  extraction: {
+    title: 'Simple Tooth Extraction Steps',
+    steps: [
+      'Obtain informed consent (consentimiento informado)',
+      'Administer local anesthesia',
+      'Wait for anesthesia to take effect',
+      'Luxation with elevator (luxación con elevador)',
+      'Apply forceps to tooth crown',
+      'Rotational and luxating movements',
+      'Deliver the tooth from socket',
+      'Curette the socket (legrado alveolar)',
+      'Achieve hemostasis with gauze',
+      'Post-operative instructions to patient'
+    ]
+  },
+  restorative: {
+    title: 'Composite Resin Restoration Steps',
+    steps: [
+      'Administer local anesthesia if needed',
+      'Cavity preparation with bur (preparación cavitaria)',
+      'Place matrix band and wedge (matriz y cuña)',
+      'Acid etching 15-30 seconds (grabado ácido)',
+      'Rinse and lightly dry (enjuague y secado)',
+      'Apply bonding agent (agente adhesivo)',
+      'Light cure bonding agent 20 seconds',
+      'Place composite resin incrementally',
+      'Light cure each increment 20-40 seconds',
+      'Finishing and polishing (acabado y pulido)'
+    ]
+  }
+};
+
+const MATCHING_SETS = [
+  [
+    {term:'Crown',def:'Visible part of the tooth above gumline'},
+    {term:'Pulp',def:'Soft tissue with nerves and blood vessels'},
+    {term:'Enamel',def:'Hardest tissue in the human body'},
+    {term:'Cementum',def:'Calcified tissue covering the root'},
+    {term:'Periodontium',def:'Supporting structures of the tooth'},
+    {term:'Furcation',def:'Area between roots of multirooted teeth'},
+  ],
+  [
+    {term:'Gingivitis',def:'Reversible gingival inflammation'},
+    {term:'Abscess',def:'Localized collection of pus'},
+    {term:'Caries',def:'Bacterial acid-induced tooth demineralization'},
+    {term:'Pulpitis',def:'Inflammation of the dental pulp'},
+    {term:'Bone loss',def:'Destruction of alveolar support'},
+    {term:'Calculus',def:'Mineralized plaque on tooth surfaces'},
+  ],
+  [
+    {term:'Probe',def:'Measures periodontal pocket depth'},
+    {term:'Curette',def:'Used for root planing and SRP'},
+    {term:'Forceps',def:'Grasps tooth during extraction'},
+    {term:'Explorer',def:'Detects carious lesions tactilely'},
+    {term:'Mirror',def:'Provides indirect vision intraorally'},
+    {term:'Elevator',def:'Luxates tooth prior to extraction'},
+  ]
+];
+
+const DRAG_DROP_DATA = {
+  anatomy: {
+    items: ['Crown','Root','Pulp','Enamel','Dentin','Cementum','Gingiva','Alveolar bone'],
+    zones: [
+      {label:'Hard Tissues',correct:['Enamel','Dentin','Cementum','Alveolar bone']},
+      {label:'Soft Tissues',correct:['Pulp','Gingiva']},
+      {label:'Parts of the Tooth',correct:['Crown','Root']}
+    ]
+  },
+  instruments: {
+    items: ['Probe','Mirror','Explorer','Curette','Scaler','Forceps','Elevator','Suction tip'],
+    zones: [
+      {label:'Examination',correct:['Probe','Mirror','Explorer']},
+      {label:'Periodontal',correct:['Curette','Scaler']},
+      {label:'Surgical',correct:['Forceps','Elevator']},
+      {label:'Auxiliary',correct:['Suction tip']}
+    ]
+  },
+  procedures: {
+    items: ['Root canal','Scaling','Extraction','Bonding','Crown prep','Gingivectomy','Sealant','Bleaching'],
+    zones: [
+      {label:'Endodontics',correct:['Root canal']},
+      {label:'Periodontics',correct:['Scaling','Gingivectomy']},
+      {label:'Oral Surgery',correct:['Extraction']},
+      {label:'Restorative',correct:['Bonding','Crown prep','Sealant','Bleaching']}
+    ]
+  }
+};
+
+const MODULES_DATA = [
+  {id:'anatomy',icon:'🦷',title:'Dental Anatomy',desc:'Tooth structures, tissues, and supporting apparatus',progress:0},
+  {id:'instruments',icon:'🔧',title:'Instruments & Equipment',desc:'Clinical instruments, their names and functions',progress:0},
+  {id:'pathology',icon:'🔬',title:'Oral Pathology',desc:'Common oral diseases: caries, periodontitis, lesions',progress:0},
+  {id:'procedure',icon:'⚙️',title:'Clinical Procedures',desc:'Endodontics, restorative, surgery, periodontics',progress:0},
+  {id:'radiology',icon:'📡',title:'Dental Radiology',desc:'Radiographic techniques and interpretation',progress:0},
+  {id:'ethics',icon:'⚖️',title:'Ethics & Communication',desc:'Professional ethics and clinical communication',progress:0},
+];
+
+const BADGES_LIST = [
+  {id:'first_lesson',icon:'📚',name:'First Steps',desc:'Complete your first lesson',xp:50},
+  {id:'quiz_ace',icon:'🎯',name:'Quiz Ace',desc:'Score 10/10 on a quiz',xp:100},
+  {id:'vocab_master',icon:'🔤',name:'Vocab Master',desc:'Review all vocabulary',xp:75},
+  {id:'case_solver',icon:'🏥',name:'Case Solver',desc:'Complete a clinical case',xp:80},
+  {id:'memory_champ',icon:'🃏',name:'Memory Champ',desc:'Complete the memory game',xp:60},
+  {id:'all_lessons',icon:'🎓',name:'All Lessons',desc:'Complete all 9 lessons',xp:200},
+];
+
+// ── TOOTH DATA ──
+const TEETH_DATA = [
+  {n:'#18',name:'Upper Left Third Molar',type:'Molar'},
+  {n:'#17',name:'Upper Left Second Molar',type:'Molar'},
+  {n:'#16',name:'Upper Left First Molar',type:'Molar'},
+  {n:'#15',name:'Upper Left Second Premolar',type:'Premolar'},
+  {n:'#14',name:'Upper Left First Premolar',type:'Premolar'},
+  {n:'#13',name:'Upper Left Canine',type:'Canine'},
+  {n:'#12',name:'Upper Left Lateral Incisor',type:'Incisor'},
+  {n:'#11',name:'Upper Left Central Incisor',type:'Incisor'},
+  {n:'#21',name:'Upper Right Central Incisor',type:'Incisor'},
+  {n:'#22',name:'Upper Right Lateral Incisor',type:'Incisor'},
+  {n:'#23',name:'Upper Right Canine',type:'Canine'},
+  {n:'#24',name:'Upper Right First Premolar',type:'Premolar'},
+  {n:'#25',name:'Upper Right Second Premolar',type:'Premolar'},
+  {n:'#26',name:'Upper Right First Molar',type:'Molar'},
+  {n:'#27',name:'Upper Right Second Molar',type:'Molar'},
+  {n:'#28',name:'Upper Right Third Molar',type:'Molar'},
+];
+
+// ── QUIZ STATE ──
+let quizState = { questions:[], current:0, correct:0, type:'multiple' };
+let matchState = { selected: null, set: 0, matched: [] };
+let pronunIdx = 0;
+let isRecording = false;
+let seqDragSrc = null;
+
+// ── SPLASH MODE NAVIGATION ──
+function showModeSelect() {
+  document.getElementById('splash-mode-select').style.display = 'block';
+  document.getElementById('splash-student-form').style.display = 'none';
+  document.getElementById('splash-prof-form').style.display = 'none';
+}
+function showStudentForm() {
+  document.getElementById('splash-mode-select').style.display = 'none';
+  document.getElementById('splash-student-form').style.display = 'block';
+  document.getElementById('splash-prof-form').style.display = 'none';
+  setTimeout(()=>document.getElementById('inp-first').focus(), 100);
+}
+function showProfForm() {
+  document.getElementById('splash-mode-select').style.display = 'none';
+  document.getElementById('splash-student-form').style.display = 'none';
+  document.getElementById('splash-prof-form').style.display = 'block';
+  document.getElementById('splash-prof-error').style.display = 'none';
+  setTimeout(()=>document.getElementById('inp-prof-pass').focus(), 100);
+}
+function loginProf() {
+  const pass = document.getElementById('inp-prof-pass').value;
+  if (pass === PROF_PASSWORD) {
+    isProfMode = true;
+    state.user = { first: 'Dr. Victor', last: 'De León', uni: 'DentiUni', year: '' };
+    state.startTime = Date.now();
+    document.getElementById('splash').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    initAppProf();
+  } else {
+    document.getElementById('splash-prof-error').style.display = 'block';
+    document.getElementById('inp-prof-pass').value = '';
+    document.getElementById('inp-prof-pass').focus();
+  }
+}
+
+// ── APP START (Student) ──
+function startApp() {
+  const first = document.getElementById('inp-first').value.trim();
+  const last = document.getElementById('inp-last').value.trim();
+  if (!first || !last) { alert('Por favor ingresa tu nombre y apellido. / Please enter your name and last name.'); return; }
+  isProfMode = false;
+  state.user = { first, last, uni: 'DentiUni', year: '' };
+  state.startTime = Date.now();
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  initApp();
+  saveStudentRecord();
+}
+
+function initAppProf() {
+  // Professor mode: full access, certificate unlocked
+  document.getElementById('user-avatar').textContent = '👨‍🏫';
+  document.getElementById('user-name-sidebar').textContent = 'Dr. Victor De León';
+  document.getElementById('user-level-tag').textContent = '🏫 Modo Profesor';
+  document.getElementById('welcome-text').textContent = '👨‍🏫 Panel del Profesor';
+  document.getElementById('cert-name').textContent = 'Dr. Victor De León Báez';
+  document.getElementById('cert-date').textContent = 'Date: ' + new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('cert-detail').textContent = 'has successfully completed the Dental English for University Students program at DentiUni, demonstrating proficiency in dental terminology, clinical vocabulary, and professional communication skills in English.';
+  // Unlock all for professor
+  state.points = 0; state.xp = 0; state.level = 1; state.badges = [];
+  renderModulesGrid();
+  renderBadges();
+  initWordSearch();
+  initMemory();
+  initCrossword();
+  initDragDrop('anatomy');
+  initSequence('endo');
+  initMatching();
+  loadReading(0);
+  loadCase(0);
+  renderVocabPage();
+  renderLessonVocab();
+  renderToothDiagram();
+  loadPronunCard();
+  updateStats();
+  // Show prof panel directly and navigate to prof panel view
+  navigate('dashboard');
+  showToast('👨‍🏫 Bienvenido, Dr. De León! Modo Profesor activo.', 'gold');
+  // Add professor badge to sidebar
+  const profBadge = document.createElement('div');
+  profBadge.style.cssText = 'margin:8px 20px;background:linear-gradient(135deg,#0e7490,#0891b2);color:#fff;border-radius:10px;padding:8px 12px;font-size:0.78rem;font-weight:700;text-align:center;';
+  profBadge.innerHTML = '👨‍🏫 MODO PROFESOR<br><span style="font-weight:400;opacity:0.85;font-size:0.7rem;">Acceso completo activo</span>';
+  document.querySelector('.user-badge').after(profBadge);
+}
+
+function saveStudentRecord() {
+  try {
+    const records = JSON.parse(localStorage.getItem('dentiuni_students') || '[]');
+    const name = state.user.first + ' ' + state.user.last;
+    const idx = records.findIndex(r => r.name === name);
+    const rec = {
+      name,
+      loginTime: state.startTime,
+      lastSeen: Date.now(),
+      points: state.points,
+      xp: state.xp,
+      level: state.level,
+      completedLessons: state.completedLessons.size,
+      quizCorrect: state.quizCorrect,
+      quizTotal: state.quizTotal,
+      practicalProgress: Math.round(getPracticalProgress()),
+      moduleProgress: state.moduleProgress
+    };
+    if (idx >= 0) records[idx] = rec; else records.push(rec);
+    localStorage.setItem('dentiuni_students', JSON.stringify(records));
+  } catch(e) {}
+}
+
+function getPracticalProgress() {
+  // Practical exercises: dragdrop, wordsearch, memory, crossword, sequence, matching, clinical, pronunciation, reading
+  // Track completions out of 9 practical activity types
+  let completed = 0;
+  if (state.practicalDone) {
+    completed = Object.keys(state.practicalDone).filter(k => state.practicalDone[k]).length;
+  }
+  return Math.min(Math.round((completed / 9) * 100), 100);
+}
+
+function initApp() {
+  const { first, last } = state.user;
+  document.getElementById('user-avatar').textContent = (first[0]+last[0]).toUpperCase();
+  document.getElementById('user-name-sidebar').textContent = `${first} ${last}`;
+  document.getElementById('welcome-text').textContent = `Welcome, ${first}! 👋`;
+  document.getElementById('cert-name').textContent = `${first} ${last}`;
+  document.getElementById('cert-date').textContent = `Date: ${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}`;
+  const detail = document.getElementById('cert-detail');
+  detail.textContent = `has successfully completed the Dental English for University Students program at ${state.user.uni || 'their institution'}, demonstrating proficiency in dental terminology, clinical vocabulary, and professional communication skills in English.`;
+  renderModulesGrid();
+  renderBadges();
+  initWordSearch();
+  initMemory();
+  initCrossword();
+  initDragDrop('anatomy');
+  initSequence('endo');
+  initMatching();
+  loadReading(0);
+  loadCase(0);
+  renderVocabPage();
+  renderLessonVocab();
+  renderToothDiagram();
+  loadPronunCard();
+  updateStats();
+  showToast('👋 Welcome to DentiUni!', 'info');
+}
+
+function renderModulesGrid() {
+  const grid = document.getElementById('modules-grid');
+  grid.innerHTML = '';
+  MODULES_DATA.forEach(mod => {
+    const prog = state.moduleProgress[mod.id] || 0;
+    grid.innerHTML += `<div class="module-card" onclick="navigate('lessons')">
+      <div class="mod-icon">${mod.icon}</div>
+      <h3>${mod.title}</h3>
+      <p>${mod.desc}</p>
+      <div class="mod-progress">
+        <div class="mod-progress-label"><span>Progress</span><span>${prog}%</span></div>
+        <div class="mod-progress-bar"><div class="mod-progress-fill" style="width:${prog}%"></div></div>
+      </div>
+    </div>`;
+  });
+}
+
+function renderBadges() {
+  const row = document.getElementById('badges-row');
+  row.innerHTML = '';
+  BADGES_LIST.forEach(b => {
+    const locked = !state.badges.includes(b.id);
+    row.innerHTML += `<div class="badge-item ${locked?'locked':''}" title="${b.desc}">
+      <div class="badge-icon">${b.icon}</div>
+      <div class="badge-name">${b.name}</div>
+    </div>`;
+  });
+}
+
+function updateStats() {
+  document.getElementById('stat-lessons').textContent = state.completedLessons.size;
+  document.getElementById('stat-points').textContent = state.points;
+  const acc = state.quizTotal > 0 ? Math.round((state.quizCorrect/state.quizTotal)*100) : 0;
+  document.getElementById('stat-accuracy').textContent = acc + '%';
+  document.getElementById('stat-badges').textContent = state.badges.length;
+  document.getElementById('points-count').textContent = state.points;
+  document.getElementById('streak-count').textContent = state.streak;
+  document.getElementById('xp-label').textContent = state.xp;
+  const xpNeeded = state.level * 200;
+  document.getElementById('xp-next').textContent = xpNeeded;
+  document.getElementById('xp-bar-fill').style.width = Math.min((state.xp % xpNeeded / xpNeeded * 100), 100) + '%';
+  const levelNames = ['Beginner','Intermediate','Advanced','Expert','Master'];
+  const levelEmojis = ['🌱','📖','🔬','⭐','🦷'];
+  const ln = Math.min(state.level-1, 4);
+  document.getElementById('user-level-tag').textContent = `${levelEmojis[ln]} Level ${state.level} – ${levelNames[ln]}`;
+}
+
+function addPoints(pts, xp) {
+  state.points += pts;
+  state.xp += xp;
+  const xpNeeded = state.level * 200;
+  if (state.xp >= xpNeeded) { state.level++; showToast(`🎉 Level Up! You're now Level ${state.level}!`, 'gold'); }
+  updateStats();
+}
+
+function earnBadge(id) {
+  if (!state.badges.includes(id)) {
+    state.badges.push(id);
+    const b = BADGES_LIST.find(x=>x.id===id);
+    if (b) { showToast(`🏅 Badge earned: ${b.name}! +${b.xp} XP`, 'gold'); addPoints(0, b.xp); }
+    renderBadges();
+    document.getElementById('stat-badges').textContent = state.badges.length;
+  }
+}
+
+// ── NAVIGATION ──
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const titles = {dashboard:'Inicio / Dashboard',lessons:'Lecciones / Lessons',vocab:'Vocabulario / Vocabulary',quiz:'Quizzes',dragdrop:'Drag & Drop',wordsearch:'Sopa de Letras / Word Search',memory:'Memoria / Memory Match',crossword:'Crucigrama / Crossword',sequence:'Secuenciación / Sequencing',matching:'Emparejamiento / Matching',reading:'Lectura / Reading',pronunciation:'Pronunciación / Pronunciation',clinical:'Casos Clínicos / Clinical Cases',progress:'Mi Progreso / Progress',certificate:'Certificado / Certificate'};
+  document.getElementById('page-title').textContent = titles[page] || page;
+  const items = document.querySelectorAll('.nav-item');
+  items.forEach(item => { if (item.getAttribute('onclick')?.includes(page)) item.classList.add('active'); });
+  if (page === 'progress') renderProgressPage();
+  if (page === 'certificate') setTimeout(checkCertLock, 100);
+  if (state.user.first) saveStudentRecord();
+  if (window.innerWidth <= 900) document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+// ── LESSONS ──
+let lessonVocabLang = 'en';
+function renderLessonVocab() {
+  const lesson = LESSONS[state.currentLesson];
+  document.getElementById('lesson-title').textContent = lesson.title;
+  document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+  const grid = document.getElementById('vocab-grid');
+  const isEs = lessonVocabLang === 'es';
+  const VOCAB_EMOJI = {'Crown':'👑','Root':'🌱','Enamel':'🪨','Dentin':'🦴','Pulp':'❤️','Cementum':'🔗','Periodontium':'🏗️','Alveolar bone':'🦴','Gingiva':'🌸','Furcation':'✂️','Excavator':'⛏️','Mirror':'🪞','Probe':'📏','Explorer':'🔍','Curette':'🔪','Forceps':'🤏','Composite resin':'🎨','Root canal':'💉','Scaling':'✨','Extraction':'🦷','Caries':'🦠','Periodontitis':'🔥','Pulpitis':'⚡','Abscess':'💢','Gingivitis':'🌡️','Pulpectomy':'💊','Apex':'📍','Obturation':'🔒','Gutta-percha':'🟤','Working length':'📐','Probing depth':'📏','Bone loss':'📉','Root planing':'🪵','Pocket':'👜','Flap':'🚩','Suture':'🧵','Alveolus':'🕳','Hemostasis':'🩹','Osteotomy':'⚕️','Periapical radiograph':'📷','Bitewing':'🦷','Panoramic':'🖼️','Radiolucency':'⚫','Radiopacity':'⚪','Informed consent':'📋','Confidentiality':'🔐','Referral':'📨','Diagnosis':'🔬','Prognosis':'🔮'};
+  // Language toggle
+  grid.innerHTML = '<div style="grid-column:1/-1;display:flex;gap:8px;margin-bottom:10px;">'
+    + '<button class="btn ' + (!isEs?'btn-primary':'btn-secondary') + '" onclick="lessonVocabLang=\'en\';renderLessonVocab()">🇺🇸 English</button>'
+    + '<button class="btn ' + (isEs?'btn-primary':'btn-secondary') + '" onclick="lessonVocabLang=\'es\';renderLessonVocab()">🇩🇴 Español</button>'
+    + '</div>';
+  lesson.vocab.forEach(v => {
+    const em = VOCAB_EMOJI[v.word] || '🦷';
+    grid.innerHTML += '<div class="vocab-card" onclick="speak(\'' + v.word + '\')">'
+      + '<div class="vocab-card-img">' + em + '</div>'
+      + (isEs
+          ? '<div class="word" style="color:var(--teal-dark);">🇩🇴 ' + v.translation + '</div>'
+            + '<div class="phonetic">' + v.phonetic + '</div>'
+            + '<div class="translation">🇺🇸 <em>' + v.word + '</em></div>'
+            + '<div class="example">' + v.example + '</div>'
+          : '<div class="word">' + v.word + '</div>'
+            + '<div class="phonetic">' + v.phonetic + '</div>'
+            + '<div class="translation">🇩🇴 <strong>' + v.translation + '</strong></div>'
+            + '<div class="example">' + v.example + '</div>'
+        )
+      + '</div>';
+  });
+  document.getElementById('lesson-body-text').innerHTML = lesson.text;
+}
+
+function renderToothDiagram() {
+  const grid = document.getElementById('tooth-diagram-grid');
+  grid.innerHTML = '';
+  TEETH_DATA.forEach((t,i) => {
+    const colors = {Molar:'#0891b2',Premolar:'#0e7490',Canine:'#065f7a',Incisor:'#155e75'};
+    grid.innerHTML += `<div style="cursor:pointer;text-align:center;font-size:0.6rem;color:var(--gray-500)" onclick="showToothInfo(${i})">
+      <svg viewBox="0 0 40 70" style="width:100%;height:auto;max-height:60px">
+        <ellipse cx="20" cy="20" rx="14" ry="14" fill="${colors[t.type]}" opacity="0.9"/>
+        <rect x="14" y="30" width="12" height="28" rx="4" fill="${colors[t.type]}" opacity="0.6"/>
+      </svg>
+      <div style="font-size:0.6rem;margin-top:2px">${t.n}</div>
+    </div>`;
+  });
+}
+
+function showToothInfo(idx) {
+  const t = TEETH_DATA[idx];
+  document.getElementById('tooth-info').innerHTML = `<strong>${t.n} – ${t.name}</strong><br><span style="color:var(--teal)">Type: ${t.type}</span><br><span style="font-size:0.82rem;color:var(--gray-500)">Click other teeth to explore the dental arch.</span>`;
+}
+
+function lessonTab(tab, btn) {
+  document.querySelectorAll('.lesson-tab-content').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('lesson-'+tab).style.display='block';
+  btn.classList.add('active');
+}
+
+function nextLesson() {
+  if (state.currentLesson < LESSONS.length-1) { state.currentLesson++; renderLessonVocab(); }
+  else showToast('You have completed all lessons! 🎉', 'gold');
+}
+function prevLesson() {
+  if (state.currentLesson > 0) { state.currentLesson--; renderLessonVocab(); }
+}
+function completeLesson() {
+  state.completedLessons.add(state.currentLesson);
+  addPoints(50, 30);
+  const lesson = LESSONS[state.currentLesson];
+  const prog = state.moduleProgress[lesson.module] || 0;
+  state.moduleProgress[lesson.module] = Math.min(prog + 20, 100);
+  renderModulesGrid();
+  showToast('✅ Lesson complete! +30 XP +50 pts', 'success');
+  if (state.completedLessons.size === 1) earnBadge('first_lesson');
+  if (state.completedLessons.size === LESSONS.length) earnBadge('all_lessons');
+  updateStats();
+}
+
+function speakLesson() { speak(LESSONS[state.currentLesson].title + '. ' + LESSONS[state.currentLesson].vocab.map(v=>v.word+'. ').join('')); }
+
+// ── TTS ──
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'en-US'; utt.rate = 0.88; utt.pitch = 1;
+  speechSynthesis.speak(utt);
+}
+
+// ── VOCABULARY PAGE ──
+let vocabLang = 'en';
+function renderVocabPage() {
+  filterVocab('all');
+}
+function filterVocab(cat) {
+  const grid = document.getElementById('full-vocab-grid');
+  const words = cat === 'all' ? VOCAB : VOCAB.filter(v=>v.cat===cat);
+  grid.innerHTML = '';
+  // Lang toggle bar
+  grid.innerHTML = '<div style="grid-column:1/-1;display:flex;gap:8px;margin-bottom:8px;">'
+    + '<button class="btn ' + (vocabLang==='en'?'btn-primary':'btn-secondary') + '" onclick="vocabLang=\'en\';filterVocab(\'' + cat + '\')">🇺🇸 English</button>'
+    + '<button class="btn ' + (vocabLang==='es'?'btn-primary':'btn-secondary') + '" onclick="vocabLang=\'es\';filterVocab(\'' + cat + '\')">🇩🇴 Español</button>'
+    + '</div>';
+  const VEMOJI = {'Crown':'👑','Root':'🌱','Enamel':'🪨','Dentin':'🦴','Pulp':'❤️','Cementum':'🔗','Periodontium':'🏗️','Alveolar bone':'🦴','Gingiva':'🌸','Furcation':'✂️','Excavator':'⛏️','Mirror':'🪞','Probe':'📏','Explorer':'🔍','Curette':'🔪','Forceps':'🤏','Composite resin':'🎨','Root canal':'💉','Scaling':'✨','Extraction':'🦷','Caries':'🦠','Periodontitis':'🔥','Pulpitis':'⚡','Abscess':'💢','Gingivitis':'🌡️'};
+  words.forEach(v => {
+    const em = VEMOJI[v.word] || '🦷';
+    const isEs = vocabLang === 'es';
+    grid.innerHTML += '<div class="vocab-card" onclick="speak(\'' + v.word + '\')">'
+      + '<div class="vocab-card-img">' + em + '</div>'
+      + '<div class="word">' + v.word + ' <span style="font-size:0.7rem;background:var(--teal);color:#fff;border-radius:99px;padding:2px 8px;font-weight:600;vertical-align:middle">' + v.cat + '</span></div>'
+      + '<div class="phonetic">' + v.phonetic + '</div>'
+      + (isEs
+          ? '<div class="translation" style="font-size:0.9rem;font-weight:700;color:var(--teal-dark);margin-top:6px;">🇩🇴 ' + v.translation + '</div>'
+            + '<div class="example" style="color:var(--gray-500);font-style:italic;">🇺🇸 ' + v.example + '</div>'
+          : '<div class="translation">🇩🇴 <strong>' + v.translation + '</strong></div>'
+            + '<div class="example">' + v.example + '</div>'
+        )
+      + '</div>';
+  });
+  earnBadge('vocab_master');
+}
+
+// ── QUIZ ──
+function startQuiz(type) {
+  document.getElementById('quiz-type-selector').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  let questions;
+  if (type === 'tf') {
+    const shuffled = [...TF_QUESTIONS].sort(()=>Math.random()-0.5).slice(0,10);
+    quizState = { questions: shuffled, current: 0, correct: 0, type };
+  } else {
+    const shuffled = [...QUIZ_QUESTIONS].sort(()=>Math.random()-0.5).slice(0,10);
+    quizState = { questions: shuffled, current: 0, correct: 0, type };
+  }
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const { questions, current, type } = quizState;
+  const q = questions[current];
+  const pct = (current / questions.length) * 100;
+  document.getElementById('quiz-prog').style.width = pct + '%';
+  document.getElementById('quiz-counter').textContent = `${current+1}/${questions.length}`;
+  document.getElementById('quiz-feedback').style.display = 'none';
+  document.getElementById('btn-quiz-next').style.display = 'none';
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  if (type === 'tf') {
+    // TF questions have { statement, ans (bool), exp }
+    document.getElementById('quiz-question').innerHTML = '<span style="font-size:0.78rem;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:0.8px;">¿Verdadero o Falso? / True or False?</span><br><br>' + q.statement;
+    const tfOpts = ['✅ Verdadero / True', '❌ Falso / False'];
+    tfOpts.forEach((opt, i) => {
+      opts.innerHTML += `<button class="quiz-option" onclick="answerQuizTF(${i})">${opt}</button>`;
+    });
+  } else if (type === 'fill') {
+    document.getElementById('quiz-question').textContent = q.q;
+    q.opts.forEach((opt, i) => {
+      opts.innerHTML += `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`;
+    });
+  } else {
+    document.getElementById('quiz-question').textContent = q.q;
+    q.opts.forEach((opt, i) => {
+      opts.innerHTML += `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`;
+    });
+  }
+}
+
+function answerQuizTF(idx, correctIdx) {
+  const btns = document.querySelectorAll('.quiz-option');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('quiz-feedback');
+  state.quizTotal++;
+  if (idx === correctIdx) {
+    quizState.correct++;
+    state.quizCorrect++;
+    btns[idx].classList.add('correct');
+    fb.className = 'feedback-msg correct';
+    fb.textContent = '✅ ¡Correcto! / Correct!';
+    addPoints(10, 5);
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[correctIdx].classList.add('correct');
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = '❌ Incorrecto. / Incorrect.';
+  }
+  fb.style.display = 'block';
+  document.getElementById('btn-quiz-next').style.display = 'inline-block';
+}
+
+function answerQuiz(idx) {
+  const q = quizState.questions[quizState.current];
+  const btns = document.querySelectorAll('.quiz-option');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('quiz-feedback');
+  state.quizTotal++;
+  if (idx === q.ans) {
+    quizState.correct++;
+    state.quizCorrect++;
+    btns[idx].classList.add('correct');
+    fb.className = 'feedback-msg correct';
+    fb.textContent = '✅ Correct! ' + q.exp;
+    addPoints(10, 5);
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = '❌ Incorrect. ' + q.exp;
+  }
+  fb.style.display = 'block';
+  document.getElementById('btn-quiz-next').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  quizState.current++;
+  if (quizState.current >= quizState.questions.length) {
+    showQuizResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+  document.getElementById('quiz-type-selector').style.display = 'flex';
+  const { correct, questions } = quizState;
+  const pct = Math.round((correct/questions.length)*100);
+  document.getElementById('result-score').textContent = `${correct}/${questions.length} — ${pct}%`;
+  document.getElementById('result-emoji').textContent = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '📖';
+  document.getElementById('result-msg').textContent = pct >= 80 ? 'Outstanding performance!' : pct >= 60 ? 'Good work, keep it up!' : 'Review the material and try again.';
+  addPoints(correct*10, correct*8);
+  if (pct === 100) earnBadge('quiz_ace');
+  markPractical('quiz');
+  updateStats();
+}
+
+// ── WORD SEARCH ──
+const WS_SIZE = 12;
+let wsGrid = [], wsSelected = [], wsFoundWords = [];
+
+function initWordSearch() {
+  wsSelected = []; wsFoundWords = [];
+  wsGrid = Array.from({length:WS_SIZE}, ()=>Array(WS_SIZE).fill(''));
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const words = WORD_SEARCH_WORDS.slice(0, 8);
+  words.forEach(word => {
+    let placed = false;
+    for (let attempt = 0; attempt < 100 && !placed; attempt++) {
+      const dir = Math.floor(Math.random()*3);
+      const row = Math.floor(Math.random()*WS_SIZE);
+      const col = Math.floor(Math.random()*WS_SIZE);
+      const dr = dir===0?0:dir===1?1:0;
+      const dc = dir===0?1:dir===1?0:1;
+      let ok = true;
+      for (let i=0;i<word.length;i++) {
+        const r=row+i*dr, c=col+i*dc;
+        if (r>=WS_SIZE||c>=WS_SIZE||(wsGrid[r][c]&&wsGrid[r][c]!==word[i])) { ok=false; break; }
+      }
+      if (ok) {
+        for (let i=0;i<word.length;i++) wsGrid[row+i*dr][col+i*dc]=word[i];
+        placed = true;
+      }
+    }
+  });
+  for (let r=0;r<WS_SIZE;r++) for (let c=0;c<WS_SIZE;c++) if (!wsGrid[r][c]) wsGrid[r][c]=letters[Math.floor(Math.random()*26)];
+  renderWS();
+}
+
+function renderWS() {
+  const grid = document.getElementById('ws-grid');
+  grid.style.gridTemplateColumns = `repeat(${WS_SIZE},1fr)`;
+  grid.innerHTML = '';
+  wsGrid.forEach((row,r) => row.forEach((cell,c) => {
+    const div = document.createElement('div');
+    div.className = 'ws-cell';
+    div.textContent = cell;
+    div.dataset.r = r; div.dataset.c = c;
+    div.onclick = () => toggleWSCell(div, r, c);
+    grid.appendChild(div);
+  }));
+  const wl = document.getElementById('ws-word-list');
+  wl.innerHTML = '';
+  WORD_SEARCH_WORDS.slice(0,8).forEach(w => {
+    wl.innerHTML += `<div class="ws-word-item ${wsFoundWords.includes(w)?'found':''}" id="wsw-${w}">🔤 ${w}</div>`;
+  });
+}
+
+function toggleWSCell(el, r, c) {
+  const key = `${r},${c}`;
+  if (wsSelected.find(s=>s.key===key)) {
+    el.classList.remove('selected');
+    wsSelected = wsSelected.filter(s=>s.key!==key);
+  } else {
+    el.classList.add('selected');
+    wsSelected.push({key,r,c,el});
+  }
+  checkWSWord();
+}
+
+function checkWSWord() {
+  const word = wsSelected.map(s=>wsGrid[s.r][s.c]).join('');
+  const wordRev = word.split('').reverse().join('');
+  const target = WORD_SEARCH_WORDS.slice(0,8).find(w=>w===word||w===wordRev);
+  if (target && !wsFoundWords.includes(target)) {
+    wsFoundWords.push(target);
+    wsSelected.forEach(s=>s.el.classList.add('found'));
+    wsSelected = [];
+    const wi = document.getElementById('wsw-'+target);
+    if (wi) wi.classList.add('found');
+    document.getElementById('ws-score').textContent = `Found: ${wsFoundWords.length}/8`;
+    addPoints(15, 10);
+    showToast(`✅ Found: ${target}!`, 'success');
+    if (wsFoundWords.length === 8) { showToast('🎉 All words found! +80 pts', 'gold'); addPoints(80,50); markPractical('wordsearch'); }
+  }
+}
+
+function checkWordSearch() {
+  document.getElementById('ws-score').textContent = `Found: ${wsFoundWords.length}/8 words`;
+}
+
+// ── MEMORY MATCH ──
+let memFlipped = [], memMatched = 0, memMoves = 0, memLocked = false;
+function initMemory() {
+  memFlipped = []; memMatched = 0; memMoves = 0; memLocked = false;
+  document.getElementById('mem-pairs').textContent = '0';
+  document.getElementById('mem-moves').textContent = '0';
+  document.getElementById('mem-result').style.display = 'none';
+  const pairs = MEMORY_PAIRS.map((p,i)=>[{id:i,text:p[0],pair:i},{id:i+16,text:p[1],pair:i}]).flat();
+  pairs.sort(()=>Math.random()-0.5);
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  pairs.forEach((card,idx) => {
+    const div = document.createElement('div');
+    div.className = 'mem-card';
+    div.innerHTML = `<div class="mem-inner"><div class="mem-front">🦷</div><div class="mem-back">${card.text}</div></div>`;
+    div.onclick = () => flipCard(div, card, idx);
+    grid.appendChild(div);
+  });
+}
+
+function flipCard(div, card, idx) {
+  if (memLocked || div.classList.contains('flipped') || div.classList.contains('matched')) return;
+  div.classList.add('flipped');
+  memFlipped.push({div, card});
+  if (memFlipped.length === 2) {
+    memMoves++;
+    document.getElementById('mem-moves').textContent = memMoves;
+    memLocked = true;
+    const [a, b] = memFlipped;
+    if (a.card.pair === b.card.pair) {
+      a.div.classList.add('matched'); b.div.classList.add('matched');
+      memMatched++;
+      document.getElementById('mem-pairs').textContent = memMatched;
+      memFlipped = []; memLocked = false;
+      addPoints(20,10);
+      if (memMatched === 8) { document.getElementById('mem-result').style.display='block'; earnBadge('memory_champ'); addPoints(50,50); }
+    } else {
+      setTimeout(()=>{ a.div.classList.remove('flipped'); b.div.classList.remove('flipped'); memFlipped=[]; memLocked=false; }, 1000);
+    }
+  }
+}
+
+// ── CROSSWORD ──
+const CW_ANSWERS = {
+  '0,0':'P','1,0':'U','2,0':'L','3,0':'P',
+  '2,2':'E','2,3':'N','2,4':'A','2,5':'M','2,6':'E','2,7':'L',
+  '4,0':'C','4,1':'A','4,2':'R','4,3':'I','4,4':'E','4,5':'S',
+  '6,0':'D','6,1':'E','6,2':'N','6,3':'T','6,4':'I','6,5':'N',
+  '3,4':'A','5,4':'S','7,4':'T','8,4':'A'
+};
+
+const CW_DATA = {
+  size: 9,
+  layout: [
+    [1,0,0,0,0,0,0,0,0],
+    [1,0,0,0,0,0,0,0,0],
+    [1,0,2,2,2,2,2,2,2],
+    [1,0,0,0,2,0,0,0,0],
+    [3,3,3,3,3,3,3,3,0],
+    [0,0,0,0,3,0,0,0,0],
+    [4,4,4,4,4,4,0,0,0],
+    [0,0,0,0,3,0,0,0,0],
+    [0,0,0,0,3,0,0,0,0],
+  ],
+  answers: {
+    '0,0':'P','1,0':'U','2,0':'L','3,0':'P',
+    '2,2':'E','2,3':'N','2,4':'A','2,5':'M','2,6':'E','2,7':'L','2,8':'?',
+    '4,0':'C','4,1':'A','4,2':'R','4,3':'I','4,4':'E','4,5':'S','4,6':'X','4,7':'X',
+    '6,0':'D','6,1':'E','6,2':'N','6,3':'T','6,4':'I','6,5':'N',
+    '3,4':'A','5,4':'S','7,4':'S','8,4':'?',
+  },
+  clues: {
+    across: [
+      {num:2, clue:'Hardest substance in the human body (6)', row:2, col:2, len:6},
+      {num:3, clue:'Tooth decay caused by acid-producing bacteria (6)', row:4, col:0, len:6},
+      {num:4, clue:'Calcified tissue forming bulk of tooth (6)', row:6, col:0, len:6},
+    ],
+    down: [
+      {num:1, clue:'Soft connective tissue at center of tooth (4)', row:0, col:0, len:4},
+      {num:3, clue:'Supporting structures around the tooth (9 - starts at #3)', row:4, col:4, len:5},
+    ]
+  },
+  words: {
+    across: [
+      {row:2, col:2, word:'ENAMEL'},
+      {row:4, col:0, word:'CARIES'},
+      {row:6, col:0, word:'DENTIN'},
+    ],
+    down: [
+      {row:0, col:0, word:'PULP'},
+      {row:4, col:4, word:'ES???'},
+    ]
+  }
+};
+
+function initCrossword() {
+  const size = 9;
+  const grid = document.getElementById('cw-grid');
+  grid.style.gridTemplateColumns = `repeat(${size},1fr)`;
+  grid.innerHTML = '';
+
+  const WHITE = new Set([
+    '0,0','1,0','2,0','3,0',
+    '2,2','2,3','2,4','2,5','2,6','2,7',
+    '4,0','4,1','4,2','4,3','4,4','4,5',
+    '6,0','6,1','6,2','6,3','6,4','6,5',
+    '3,4','5,4','7,4','8,4'
+  ]);
+  const NUMS = {'0,0':'1','2,2':'2','4,0':'3','6,0':'4','3,4':''};
+
+  for (let r=0;r<size;r++) for (let c=0;c<size;c++) {
+    const key = `${r},${c}`;
+    const cell = document.createElement('div');
+    cell.className = 'cw-cell' + (WHITE.has(key)?'':' black');
+    if (WHITE.has(key)) {
+      if (NUMS[key]) { const n=document.createElement('span'); n.className='cw-num'; n.textContent=NUMS[key]; cell.appendChild(n); }
+      const inp = document.createElement('input');
+      inp.maxLength = 1;
+      inp.dataset.r = r; inp.dataset.c = c;
+      inp.dataset.ans = CW_ANSWERS[key] || '';
+      cell.appendChild(inp);
+    }
+    grid.appendChild(cell);
+  }
+
+  const cluesDiv = document.getElementById('cw-clues');
+  cluesDiv.innerHTML = '<h3>Across</h3>' +
+    '<div class="cw-clue"><span>2.</span> Hardest substance in the body (6)</div>' +
+    '<div class="cw-clue"><span>3.</span> Tooth decay (6)</div>' +
+    '<div class="cw-clue"><span>4.</span> Bulk of tooth structure (6)</div>' +
+    '<h3 style="margin-top:12px">Down</h3>' +
+    '<div class="cw-clue"><span>1.</span> Soft tissue at center of tooth (4)</div>' +
+    '<div class="cw-clue"><span>3.</span> Supporting tissues (starts at 3-Down)</div>';
+}
+
+function checkCrossword() {
+  let correct=0, total=0;
+  document.querySelectorAll('.cw-cell input').forEach(inp => {
+    const ans = inp.dataset.ans;
+    if (!ans) return;
+    total++;
+    const val = inp.value.toUpperCase();
+    inp.parentElement.classList.remove('correct','wrong');
+    if (val === ans) { inp.parentElement.classList.add('correct'); correct++; }
+    else if (val) { inp.parentElement.classList.add('wrong'); }
+  });
+  const pct = Math.round(correct/total*100);
+  document.getElementById('cw-feedback').textContent = `${correct}/${total} correct (${pct}%)`;
+  if (correct === total) { addPoints(60,40); showToast('🎉 Crossword complete! +60 pts', 'gold'); }
+}
+
+function revealCrossword() {
+  document.querySelectorAll('.cw-cell input').forEach(inp => {
+    if (inp.dataset.ans) { inp.value = inp.dataset.ans; inp.parentElement.classList.add('correct'); inp.parentElement.classList.remove('wrong'); }
+  });
+}
+
+// ── DRAG & DROP ──
+let dragState = { data: null, dragging: null, placed: {} };
+
+function initDragDrop(cat) {
+  dragState = { data: DRAG_DROP_DATA[cat], dragging: null, placed: {} };
+  const pool = document.getElementById('drag-items-pool');
+  const zones = document.getElementById('drop-zones-grid');
+  document.getElementById('drag-feedback').textContent = '';
+  pool.innerHTML = '';
+  dragState.data.items.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'drag-item';
+    div.textContent = item;
+    div.draggable = true;
+    div.dataset.item = item;
+    div.ondragstart = e => { dragState.dragging = item; div.classList.add('dragging'); };
+    div.ondragend = () => div.classList.remove('dragging');
+    div.ontouchstart = e => { dragState.dragging = item; };
+    pool.appendChild(div);
+  });
+  zones.style.gridTemplateColumns = dragState.data.zones.length > 2 ? 'repeat(2,1fr)' : 'repeat(2,1fr)';
+  zones.innerHTML = '';
+  dragState.data.zones.forEach((zone,zi) => {
+    const div = document.createElement('div');
+    div.className = 'drop-zone';
+    div.innerHTML = `<div class="drop-zone-label">${zone.label}</div>`;
+    div.dataset.zone = zi;
+    div.ondragover = e => { e.preventDefault(); div.classList.add('over'); };
+    div.ondragleave = () => div.classList.remove('over');
+    div.ondrop = e => {
+      e.preventDefault();
+      div.classList.remove('over');
+      if (dragState.dragging) {
+        const item = dragState.dragging;
+        const pill = document.createElement('div');
+        pill.className = 'drag-item';
+        pill.textContent = item;
+        pill.style.fontSize='0.78rem';pill.style.padding='5px 10px';
+        div.appendChild(pill);
+        if (!dragState.placed[zi]) dragState.placed[zi] = [];
+        dragState.placed[zi].push(item);
+        const poolItem = [...document.getElementById('drag-items-pool').children].find(c=>c.dataset.item===item);
+        if (poolItem) poolItem.remove();
+        dragState.dragging = null;
+      }
+    };
+    zones.appendChild(div);
+  });
+}
+
+function checkDragDrop() {
+  let correct=0, total=0;
+  dragState.data.zones.forEach((zone,zi) => {
+    const placed = dragState.placed[zi] || [];
+    const zoneEl = document.querySelectorAll('.drop-zone')[zi];
+    placed.forEach(item => {
+      total++;
+      if (zone.correct.includes(item)) correct++;
+    });
+    const allCorrect = zone.correct.every(c=>placed.includes(c)) && placed.every(p=>zone.correct.includes(p));
+    zoneEl.classList.remove('correct','wrong');
+    if (placed.length) zoneEl.classList.add(allCorrect?'correct':'wrong');
+  });
+  document.getElementById('drag-feedback').textContent = `${correct}/${total} items correctly placed!`;
+  if (correct === total && total > 0) { addPoints(40,25); showToast('🎉 Perfect drag & drop! +40 pts', 'gold'); }
+}
+
+// ── SEQUENCING ──
+function initSequence(type) {
+  const data = SEQUENCES[type];
+  document.querySelector('#page-sequence h2') && null;
+  document.getElementById('seq-feedback').textContent = '';
+  const shuffled = [...data.steps];
+  for (let i=shuffled.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]; }
+  const list = document.getElementById('sequence-list');
+  list.innerHTML = '';
+  shuffled.forEach((step,i) => {
+    const div = document.createElement('div');
+    div.className = 'seq-item';
+    div.draggable = true;
+    div.innerHTML = `<div class="seq-num">${i+1}</div>${step}`;
+    div.dataset.text = step;
+    div.ondragstart = () => { seqDragSrc = div; div.classList.add('dragging'); };
+    div.ondragend = () => { div.classList.remove('dragging'); seqDragSrc = null; };
+    div.ondragover = e => e.preventDefault();
+    div.ondrop = e => {
+      e.preventDefault();
+      if (seqDragSrc && seqDragSrc !== div) {
+        const items = [...list.children];
+        const srcIdx = items.indexOf(seqDragSrc);
+        const dstIdx = items.indexOf(div);
+        if (srcIdx < dstIdx) list.insertBefore(seqDragSrc, div.nextSibling);
+        else list.insertBefore(seqDragSrc, div);
+        updateSeqNums();
+      }
+    };
+    list.appendChild(div);
+  });
+  // Store correct order reference
+  list.dataset.correct = JSON.stringify(data.steps);
+}
+
+function updateSeqNums() {
+  [...document.getElementById('sequence-list').children].forEach((item,i) => {
+    item.querySelector('.seq-num').textContent = i+1;
+  });
+}
+
+function checkSequence() {
+  const list = document.getElementById('sequence-list');
+  const current = [...list.children].map(c=>c.dataset.text);
+  const correct = JSON.parse(list.dataset.correct || '[]');
+  let score = 0;
+  current.forEach((step,i) => { if (step === correct[i]) score++; });
+  const pct = Math.round(score/correct.length*100);
+  document.getElementById('seq-feedback').textContent = `${score}/${correct.length} steps in correct position (${pct}%)`;
+  if (score === correct.length) { addPoints(45,30); showToast('🎉 Perfect sequence! +45 pts', 'gold'); }
+}
+
+// ── MATCHING ──
+function initMatching() { renderMatching(0); }
+
+function renderMatching(setIdx) {
+  matchState = { selected: null, set: setIdx, matched: [] };
+  document.getElementById('matching-feedback').textContent = '';
+  const set = MATCHING_SETS[setIdx];
+  const terms = set.map(p=>p.term).sort(()=>Math.random()-0.5);
+  const defs = set.map(p=>p.def).sort(()=>Math.random()-0.5);
+  const grid = document.getElementById('matching-pairs-grid');
+  grid.innerHTML = '';
+  const maxLen = Math.max(terms.length, defs.length);
+  for (let i=0;i<maxLen;i++) {
+    if (terms[i]) {
+      const t = document.createElement('div');
+      t.className = 'match-item';
+      t.textContent = terms[i];
+      t.dataset.type = 'term';
+      t.dataset.val = terms[i];
+      t.onclick = () => handleMatch(t, 'term', terms[i]);
+      grid.appendChild(t);
+    }
+    if (defs[i]) {
+      const d = document.createElement('div');
+      d.className = 'match-item';
+      d.textContent = defs[i];
+      d.dataset.type = 'def';
+      d.dataset.val = defs[i];
+      d.onclick = () => handleMatch(d, 'def', defs[i]);
+      grid.appendChild(d);
+    }
+  }
+}
+
+function handleMatch(el, type, val) {
+  if (el.classList.contains('matched')) return;
+  const set = MATCHING_SETS[matchState.set];
+  if (!matchState.selected) {
+    document.querySelectorAll('.match-item').forEach(m=>m.classList.remove('selected','wrong'));
+    el.classList.add('selected');
+    matchState.selected = {el, type, val};
+  } else {
+    const prev = matchState.selected;
+    if (prev.el === el) { el.classList.remove('selected'); matchState.selected=null; return; }
+    if (prev.type === type) { prev.el.classList.remove('selected'); el.classList.add('selected'); matchState.selected={el,type,val}; return; }
+    let termVal = type==='term'?val:prev.val;
+    let defVal = type==='def'?val:prev.val;
+    const pair = set.find(p=>p.term===termVal&&p.def===defVal);
+    if (pair) {
+      el.classList.add('matched'); prev.el.classList.add('matched');
+      matchState.matched.push(termVal);
+      addPoints(15,8);
+      if (matchState.matched.length === set.length) { showToast('🎉 All pairs matched! +50 pts', 'gold'); addPoints(50,30); markPractical('matching'); document.getElementById('matching-feedback').textContent = '✅ All correct!'; }
+    } else {
+      el.classList.add('wrong'); prev.el.classList.add('wrong');
+      document.getElementById('matching-feedback').textContent = '❌ Incorrect pair, try again.';
+      setTimeout(()=>{ el.classList.remove('wrong','selected'); prev.el.classList.remove('wrong','selected'); }, 1000);
+    }
+    matchState.selected = null;
+  }
+}
+
+function resetMatching() { renderMatching((matchState.set+1) % MATCHING_SETS.length); }
+
+// ── READING ──
+let readingLang = 'en';
+function loadReading(idx) {
+  readingLang = 'en';
+  renderReading(idx);
+}
+function renderReading(idx) {
+  const p = READING_PASSAGES[idx];
+  const isEs = readingLang === 'es';
+  const titleDisplay = isEs ? p.titleEs : p.title;
+  const textDisplay = isEs ? p.textEs : p.text;
+  const area = document.getElementById('reading-area');
+  area.innerHTML = '<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">'
+    + '<button class="btn ' + (!isEs?'btn-primary':'btn-secondary') + '" onclick="readingLang=\'en\';renderReading('+idx+')">🇺🇸 English</button>'
+    + '<button class="btn ' + (isEs?'btn-primary':'btn-secondary') + '" onclick="readingLang=\'es\';renderReading('+idx+')">🇩🇴 Español</button>'
+    + '</div>'
+    + '<div class="reading-text">'
+    + '<h3>📖 ' + titleDisplay + '</h3>'
+    + '<p>' + textDisplay.replace(/\n\n/g,'</p><br><p>') + '</p>'
+    + '</div>'
+    + '<div style="margin-top:4px;margin-bottom:12px;font-size:0.85rem;font-weight:700;color:var(--gray-700)">📝 ' + (isEs ? 'Preguntas de comprensión:' : 'Comprehension Questions:') + '</div>'
+    + p.questions.map((q,qi) => {
+        const qText = isEs && q.qEs ? q.qEs : q.q;
+        return '<div class="quiz-card" style="margin-bottom:18px">'
+          + '<div class="question">' + (qi+1) + '. ' + qText + '</div>'
+          + '<div class="quiz-options">'
+          + q.opts.map((o,oi) => '<button class="quiz-option" onclick="answerReading(this,' + oi + ',' + q.ans + ')">' + o + '</button>').join('')
+          + '</div></div>';
+      }).join('');
+}
+
+function answerReading(btn, idx, ans) {
+  const card = btn.closest('.quiz-card');
+  card.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
+  btn.classList.add(idx===ans?'correct':'wrong');
+  if (idx===ans) { card.querySelectorAll('.quiz-option')[ans].classList.add('correct'); addPoints(10,5); }
+  else card.querySelectorAll('.quiz-option')[ans].classList.add('correct');
+}
+
+// ── PRONUNCIATION ──
+function loadPronunCard() {
+  const p = PRONUNCIATIONS[pronunIdx];
+  document.getElementById('pronun-word').textContent = p.word;
+  document.getElementById('pronun-phonetic').textContent = p.phonetic;
+  document.getElementById('pronun-def').textContent = p.def;
+  document.getElementById('pronun-def-es').textContent = '🇩🇴 ' + p.defEs;
+  document.getElementById('pronun-idx').textContent = pronunIdx+1;
+  document.getElementById('pronun-total').textContent = PRONUNCIATIONS.length;
+  document.getElementById('pronun-feedback').textContent = '';
+}
+
+function loadPronun(dir) {
+  pronunIdx = (pronunIdx + (dir===0?-1:1) + PRONUNCIATIONS.length) % PRONUNCIATIONS.length;
+  loadPronunCard();
+}
+
+function randomPronun() { pronunIdx = Math.floor(Math.random()*PRONUNCIATIONS.length); loadPronunCard(); }
+
+function speakPronun() { speak(PRONUNCIATIONS[pronunIdx].word); }
+
+function toggleRecord() {
+  const btn = document.getElementById('btn-record');
+  const fb = document.getElementById('pronun-feedback');
+  if (!isRecording) {
+    isRecording = true;
+    btn.classList.add('recording');
+    btn.textContent = '⏹️';
+    fb.textContent = '🎙️ Recording... speak now';
+    fb.style.color = 'var(--red)';
+    if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const rec = new SR();
+      rec.lang = 'en-US'; rec.interimResults = false;
+      rec.onresult = e => {
+        const said = e.results[0][0].transcript.toLowerCase();
+        const target = PRONUNCIATIONS[pronunIdx].word.toLowerCase();
+        const match = said.includes(target) || target.includes(said.split(' ')[0]);
+        fb.textContent = match ? `✅ Great pronunciation! You said: "${said}"` : `🔄 You said: "${said}" — Try again!`;
+        fb.style.color = match ? 'var(--emerald)' : 'var(--red)';
+        if (match) addPoints(10,8);
+      };
+      rec.onerror = () => { fb.textContent = '⚠️ Microphone not available in this browser.'; fb.style.color='var(--gray-500)'; };
+      rec.start();
+      setTimeout(()=>{ try{rec.stop();}catch(e){} },4000);
+    } else {
+      setTimeout(()=>{
+        fb.textContent = '✅ Good attempt! (Auto-recognized in demo mode)';
+        fb.style.color = 'var(--emerald)';
+        addPoints(5,3);
+      }, 2000);
+    }
+    setTimeout(()=>{ isRecording=false; btn.classList.remove('recording'); btn.textContent='🎙️'; },4200);
+  }
+}
+
+// ── CLINICAL CASES ──
+function loadCase(idx) {
+  const c = CLINICAL_CASES[idx];
+  let qs = c.questions.map((q,qi)=>`
+    <div style="margin-bottom:18px">
+      <div class="quiz-card">
+        <div class="question">Q${qi+1}: ${q.q}</div>
+        <div class="quiz-options">
+          ${q.opts.map((o,oi)=>`<button class="quiz-option" onclick="answerCase(this,${oi},${q.ans})">${o}</button>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('clinical-case-area').innerHTML = `
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-id">${c.id}</div>
+        <h3>${c.title}</h3>
+      </div>
+      <div class="case-body">
+        <div class="case-section"><div class="case-section-title">Chief Complaint</div><p>${c.chief}</p></div>
+        <div class="case-section"><div class="case-section-title">Medical History</div><p>${c.hx}</p></div>
+        <div class="case-section"><div class="case-section-title">Clinical Examination</div><p>${c.exam}</p></div>
+        <div class="case-section"><div class="case-section-title">Radiographic Findings</div><p>${c.rx}</p></div>
+        <div class="case-section"><div class="case-section-title">Diagnosis</div><p style="font-weight:700;color:var(--teal-dark)">${c.dx}</p></div>
+        <hr style="border:none;border-top:1px solid var(--gray-200);margin:16px 0">
+        <div style="font-size:1rem;font-weight:700;margin-bottom:14px;color:var(--gray-800)">📝 Clinical Questions</div>
+        ${qs}
+      </div>
+    </div>`;
+}
+
+function answerCase(btn, idx, ans) {
+  const card = btn.closest('.quiz-card');
+  card.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
+  btn.classList.add(idx===ans?'correct':'wrong');
+  card.querySelectorAll('.quiz-option')[ans].classList.add('correct');
+  if (idx===ans) { addPoints(20,12); earnBadge('case_solver'); markPractical('clinical'); }
+}
+
+// ── PROGRESS PAGE ──
+function renderProgressPage() {
+  const modules = [
+    {name:'Dental Anatomy',icon:'🦷',cat:'anatomy',skills:['Tooth structures','Periodontium','Eruption patterns']},
+    {name:'Clinical Instruments',icon:'🔧',cat:'instruments',skills:['Basic tray setup','Periodontal instruments','Surgical instruments']},
+    {name:'Oral Pathology',icon:'🔬',cat:'pathology',skills:['Caries','Periodontal disease','Pulpal pathology']},
+    {name:'Clinical Procedures',icon:'⚙️',cat:'procedure',skills:['Restorative','Endodontics','Periodontics','Surgery']},
+  ];
+  const grid = document.getElementById('progress-grid');
+  grid.innerHTML = '';
+  modules.forEach(mod => {
+    const prog = state.moduleProgress[mod.cat] || 0;
+    grid.innerHTML += `<div class="progress-module-card">
+      <h3>${mod.icon} ${mod.name}</h3>
+      <div class="progress-bar-row">
+        <div class="progress-bar-label"><span>Overall</span><span>${prog}%</span></div>
+        <div class="pbar"><div class="pbar-fill" style="width:${prog}%;background:linear-gradient(90deg,var(--teal),var(--teal-light))"></div></div>
+      </div>
+      ${mod.skills.map(s => `<div class="progress-bar-row">
+        <div class="progress-bar-label"><span style="font-size:0.75rem">${s}</span><span style="font-size:0.75rem">${Math.max(prog - Math.floor(Math.random()*20),0)}%</span></div>
+        <div class="pbar"><div class="pbar-fill" style="width:${Math.max(prog-Math.floor(Math.random()*20),0)}%;background:linear-gradient(90deg,#06b6d4,#22d3ee)"></div></div>
+      </div>`).join('')}
+    </div>`;
+  });
+}
+
+// ── CERTIFICATE ──
+function downloadCert() {
+  const name = state.user.first + ' ' + state.user.last;
+  showToast('📄 Certificate generated! Open your browser print dialog.', 'info');
+  const win = window.open('', '_blank');
+  if (!win) { showToast('⚠️ Allow pop-ups to generate the certificate.', 'info'); return; }
+  const issued = new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
+  const uni = state.user.uni || 'their institution';
+  const html = '<!DOCTYPE html><html><head><title>DentiUni Certificate</title>'
+    + '<style>@import url(\'https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Lora:wght@400;600&display=swap\');'
+    + 'body{font-family:\'Outfit\',sans-serif;background:#fffdf0;margin:0;padding:60px;text-align:center;color:#1e293b}'
+    + '.border{border:5px solid #f59e0b;border-radius:24px;padding:60px;max-width:700px;margin:0 auto;background:linear-gradient(135deg,#fffdf0,#fff8e1)}'
+    + 'h1{font-size:2rem;color:#0e7490;margin-bottom:8px}'
+    + '.name{font-size:2.5rem;font-weight:900;color:#0e7490;border-bottom:3px solid #06b6d4;display:inline-block;padding-bottom:6px;margin:16px 0}'
+    + '</style></head><body>'
+    + '<div class="border">'
+    + '<div style="font-size:4rem">&#x1F9B7;</div>'
+    + '<div style="font-size:0.8rem;letter-spacing:3px;color:#f59e0b;font-weight:700;margin-bottom:8px">CERTIFICATE OF COMPLETION</div>'
+    + '<h1>DentiUni &#8212; Dental English Program</h1>'
+    + '<p style="color:#64748b">This certifies that</p>'
+    + '<div class="name">' + name + '</div>'
+    + '<p style="line-height:1.7;color:#475569;max-width:500px;margin:0 auto 20px">has successfully completed the Dental English for University Students program at ' + uni + ', demonstrating proficiency in dental terminology, clinical vocabulary, and professional communication in English.</p>'
+    + '<p style="color:#94a3b8;font-size:0.85rem">Issued: ' + issued + '</p>'
+    + '<div style="margin-top:16px;font-size:0.75rem;color:#94a3b8">Points: ' + state.points + ' | Lessons: ' + state.completedLessons.size + '/9 | Level: ' + state.level + '</div>'
+    + '</div>'
+    + '<' + 'script>window.print();</' + 'script>'
+    + '</body></html>';
+  win.document.write(html);
+  win.document.close();
+}
+
+function printCert() { downloadCert(); }
+
+// ── TOAST ──
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ── INIT ──
+window.onload = () => { initCrossword(); };
+
+// ── PROFESSOR PANEL ──
+function openProfesorLogin() {
+  document.getElementById('modal-profesor').style.display = 'flex';
+  document.getElementById('prof-pass-input').value = '';
+  document.getElementById('prof-pass-error').style.display = 'none';
+  setTimeout(() => document.getElementById('prof-pass-input').focus(), 100);
+}
+
+function closeProfModal() {
+  document.getElementById('modal-profesor').style.display = 'none';
+}
+
+function checkProfPass() {
+  const pass = document.getElementById('prof-pass-input').value;
+  if (pass === PROF_PASSWORD) {
+    closeProfModal();
+    openProfPanel();
+  } else {
+    document.getElementById('prof-pass-error').style.display = 'block';
+  }
+}
+
+function openProfPanel() {
+  document.getElementById('panel-profesor').style.display = 'block';
+  renderProfPanel();
+}
+
+function closeProfPanel() {
+  document.getElementById('panel-profesor').style.display = 'none';
+}
+
+function renderProfPanel() {
+  let records = [];
+  try { records = JSON.parse(localStorage.getItem('dentiuni_students') || '[]'); } catch(e) {}
+
+  // Stats
+  const grid = document.getElementById('prof-stats-grid');
+  const totalStudents = records.length;
+  const avgPoints = totalStudents ? Math.round(records.reduce((a,r)=>a+r.points,0)/totalStudents) : 0;
+  const avgProgress = totalStudents ? Math.round(records.reduce((a,r)=>a+r.practicalProgress,0)/totalStudents) : 0;
+  const certified = records.filter(r => r.practicalProgress >= 40).length;
+
+  grid.innerHTML = [
+    {icon:'👥', val: totalStudents, label:'Total Estudiantes'},
+    {icon:'⭐', val: avgPoints, label:'Puntos Promedio'},
+    {icon:'📊', val: avgProgress+'%', label:'Progreso Práctico Prom.'},
+    {icon:'🎓', val: certified, label:'Con Certificado Desbloqueado'},
+  ].map(s => `<div style="background:#fff;border-radius:14px;padding:20px;border:1.5px solid #e2e8f0;box-shadow:0 4px 16px rgba(8,145,178,0.07);text-align:center;">
+    <div style="font-size:1.8rem;margin-bottom:6px;">${s.icon}</div>
+    <div style="font-size:1.7rem;font-weight:800;color:#0e7490;">${s.val}</div>
+    <div style="font-size:0.75rem;color:#64748b;font-weight:500;margin-top:2px;">${s.label}</div>
+  </div>`).join('');
+
+  // Table
+  const tbody = document.getElementById('prof-tbody');
+  const empty = document.getElementById('prof-empty');
+  if (records.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  tbody.innerHTML = records.map(r => {
+    const elapsed = r.lastSeen && r.loginTime ? Math.round((r.lastSeen - r.loginTime)/60000) : 0;
+    const timeStr = elapsed < 60 ? elapsed+'min' : Math.floor(elapsed/60)+'h '+(elapsed%60)+'min';
+    const quizAcc = r.quizTotal > 0 ? Math.round((r.quizCorrect/r.quizTotal)*100)+'%' : 'N/A';
+    const pct = r.practicalProgress || 0;
+    const hasCert = pct >= 40;
+    const barColor = pct >= 40 ? '#10b981' : pct >= 20 ? '#f59e0b' : '#ef4444';
+    return `<tr style="border-bottom:1px solid #f1f5f9;">
+      <td style="padding:14px 16px;"><div style="font-weight:700;color:#1e293b;font-size:0.9rem;">${r.name}</div><div style="font-size:0.72rem;color:#94a3b8;">Nivel ${r.level}</div></td>
+      <td style="padding:14px 16px;font-size:0.85rem;color:#475569;">${timeStr}</td>
+      <td style="padding:14px 16px;font-size:0.85rem;color:#475569;">${r.completedLessons||0}/9</td>
+      <td style="padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="background:#e2e8f0;border-radius:99px;height:8px;width:80px;overflow:hidden;"><div style="height:100%;background:${barColor};border-radius:99px;width:${pct}%;transition:width 0.5s;"></div></div>
+          <span style="font-size:0.82rem;font-weight:700;color:${barColor};">${pct}%</span>
+        </div>
+      </td>
+      <td style="padding:14px 16px;font-size:0.85rem;color:#475569;">${quizAcc}</td>
+      <td style="padding:14px 16px;font-size:0.88rem;font-weight:700;color:#0e7490;">${r.points}</td>
+      <td style="padding:14px 16px;font-size:0.82rem;color:#64748b;">Lv.${r.level}</td>
+      <td style="padding:14px 16px;">${hasCert ? '<span style="background:#d1fae5;color:#065f46;border-radius:99px;padding:4px 12px;font-size:0.78rem;font-weight:700;">✅ Desbloqueado</span>' : '<span style="background:#fee2e2;color:#991b1b;border-radius:99px;padding:4px 12px;font-size:0.78rem;font-weight:700;">🔒 '+pct+'%/40%</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function clearProfData() {
+  if (confirm('¿Estás seguro que deseas limpiar todos los registros de estudiantes?')) {
+    localStorage.removeItem('dentiuni_students');
+    renderProfPanel();
+  }
+}
+
+// ── CERTIFICATE LOCK ──
+function checkCertLock() {
+  if (isProfMode) {
+    // Professor always has full access
+    document.getElementById('cert-locked-msg').style.display = 'none';
+    const w = document.getElementById('cert-content-wrap');
+    w.style.opacity = '1';
+    w.style.pointerEvents = 'auto';
+    return;
+  }
+  const pct = getPracticalProgress();
+  const locked = pct < 40;
+  const lockedMsg = document.getElementById('cert-locked-msg');
+  const contentWrap = document.getElementById('cert-content-wrap');
+  if (locked) {
+    lockedMsg.style.display = 'block';
+    document.getElementById('cert-progress-txt').textContent = pct + '%';
+    document.getElementById('cert-lock-bar').style.width = Math.min(pct / 40 * 100, 100) + '%';
+    contentWrap.style.opacity = '0.4';
+    contentWrap.style.pointerEvents = 'none';
+  } else {
+    lockedMsg.style.display = 'none';
+    contentWrap.style.opacity = '1';
+    contentWrap.style.pointerEvents = 'auto';
+  }
+}
+
+// Auto-save every 60 seconds
+setInterval(() => { if (state.user.first) saveStudentRecord(); }, 60000);
+
+// Track practical exercise completions
+function markPractical(key) {
+  if (!state.practicalDone[key]) {
+    state.practicalDone[key] = true;
+    saveStudentRecord();
+  }
+}
+
+</script>
+</body>
+</html>
